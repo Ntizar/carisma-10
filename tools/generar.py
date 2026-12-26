@@ -39,9 +39,8 @@ OBLIGATORIOS = ["id", "build", "colors", "hair", "face", "motion"]
 def prompt_para(n: int) -> str:
     if n == 10:
         return PROMPT
-    t = PROMPT.replace("10 personajes ORIGINALES", f"{n} personajes ORIGINALES")
-    t = t.replace("Los 10 deben", "Todos deben").replace(">Los 10<", f">{n}<")
-    t = re.sub(r"\b10\b", str(n), t)
+    t = PROMPT.replace("**10 personajes ORIGINALES**", f"**{n} personajes ORIGINALES**")
+    t = t.replace("Los 10 deben", f"Los {n} deben")
     return t
 
 

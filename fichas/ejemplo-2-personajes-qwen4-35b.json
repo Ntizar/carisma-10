@@ -1,0 +1,128 @@
+{
+ "modelo": "qwen4-35b-a3b",
+ "generado": "2026-12-26T21:19:13Z",
+ "characters": [
+  {
+   "id": "anselmo-brumavela",
+   "name": "Anselmo Brumavela",
+   "epithet": "El faro que camina",
+   "age": "Anciano (81 años)",
+   "world": "Archipiélagos de niebla: faros de piedra flotando sobre un mar de nubes",
+   "personality": "Sereno, terco, melancólico",
+   "catchphrase": "«Tranquilo... la niebla llega siempre igual que yo.»",
+   "bio": "Fue el guardián mayor del faro de Cabo Nudo hasta que el faro se hundió en la bruma y él decidió caminar llevando la luz en un farol.",
+   "build": {
+    "height": 2.1,
+    "head": 0.9,
+    "shoulders": 0.95,
+    "chest": 1.02,
+    "waist": 0.88,
+    "hips": 0.84,
+    "belly": 0.15,
+    "arms": 0.86,
+    "legs": 0.82,
+    "legStyle": "robe"
+   },
+   "colors": {
+    "skin": "#8d6a52",
+    "hair": "#e2e9e4",
+    "top": "#17384a",
+    "bottom": "#0e2230",
+    "accent": "#e8b23a",
+    "eye": "#7de3d0",
+    "shoe": "#2a2320"
+   },
+   "hair": {
+    "style": "long",
+    "length": 0.8
+   },
+   "headgear": "none",
+   "face": {
+    "glasses": "round",
+    "facial": "full",
+    "eyes": "sleepy",
+    "blush": 0.1
+   },
+   "extras": [
+    "lantern",
+    "scarf",
+    "cape"
+   ],
+   "motion": {
+    "style": "stoic",
+    "speed": 0.62,
+    "cadence": 0.75,
+    "stride": 0.95,
+    "bounce": 0.05,
+    "lean": 6,
+    "armSwing": 0.35,
+    "sway": 0.2,
+    "tiptoe": 0,
+    "float": 0.15,
+    "signature": "stomp"
+   },
+   "motionNote": "Camina como un rompehielos: pasos larguísimos y lentos, apenas roza el suelo, y al girar clava el talón con un golpe seco que suena a campana."
+  },
+  {
+   "id": "nit-vortice",
+   "name": "Nit Vórtice",
+   "epithet": "La reina del derby gravitatorio",
+   "age": "Niña (12 años)",
+   "world": "Ciudad Vertikal: rampas de graffiti y disclos de gravedad en los túneles de ventilación",
+   "personality": "Chispeante, implacable, leal",
+   "catchphrase": "«¡El asfalto es sólo una opinión!»",
+   "bio": "Creció patinando sobre discos de gravedad robados a la liga profesional y ahora reta a cualquiera que le tape su rampa del nivel 40.",
+   "build": {
+    "height": 1.28,
+    "head": 1.6,
+    "shoulders": 1.15,
+    "chest": 1.05,
+    "waist": 1.2,
+    "hips": 1.25,
+    "belly": 0.25,
+    "arms": 1.1,
+    "legs": 1.2,
+    "legStyle": "hover"
+   },
+   "colors": {
+    "skin": "#f7c9a3",
+    "hair": "#ff2d87",
+    "top": "#00e6c3",
+    "bottom": "#2a1b4a",
+    "accent": "#c9ff33",
+    "eye": "#ffd400",
+    "shoe": "#c9ff33"
+   },
+   "hair": {
+    "style": "twintails",
+    "length": 0.55
+   },
+   "headgear": "headphones",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "happy",
+    "blush": 0.8
+   },
+   "extras": [
+    "backpack",
+    "floatOrbs",
+    "medal"
+   ],
+   "motion": {
+    "style": "hyper",
+    "speed": 1.6,
+    "cadence": 1.5,
+    "stride": 0.9,
+    "bounce": 1.3,
+    "lean": 10,
+    "armSwing": 1.4,
+    "sway": 1.2,
+    "tiptoe": 0.6,
+    "float": 0.85,
+    "signature": "spin"
+   },
+   "motionNote": "Flota en círculos cortísimos, rebota como una pelota de goma y pica un giro sobre su disco para rematar cada frase con las coletas volando."
+  }
+ ]
+}

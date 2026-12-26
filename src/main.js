@@ -1,8 +1,8 @@
 // Escena, cámara, UI y bucle. Los personajes vienen de specs.js (qwen4) y se construyen en build.js.
 import * as THREE from '../vendor/three.module.js';
 import { CHARACTERS } from './specs.js';
-import { buildCharacter } from './build.js?v=2';
-import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js?v=2';
+import { buildCharacter } from './build.js?v=3';
+import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js?v=3';
 
 const Q = new URLSearchParams(location.search);
 
@@ -14,7 +14,18 @@ if (Q.get('specs')) {
     const r = await fetch(Q.get('specs'), { cache: 'no-store' });
     const j = await r.json();
     const list = Array.isArray(j) ? j : j.characters;
-    if (Array.isArray(list) && list.length) SPECS = list;
+    if (Array.isArray(list) && list.length) {
+      SPECS = list;
+      // el título y la entradilla se ajustan si las fichas no son las diez de fábrica
+      const h1 = document.querySelector('h1'), lead = document.querySelector('h1 + p');
+      if (h1 && SPECS.length !== 10) h1.textContent = 'Los ' + SPECS.length;
+      if (lead) {
+        const modelo = j.modelo || 'otro modelo';
+        lead.innerHTML = lead.innerHTML
+          .replace('Diez', SPECS.length === 10 ? 'Diez' : String(SPECS.length))
+          .replace('qwen4-max', modelo);
+      }
+    }
   } catch (e) { console.warn('no se pudo cargar', Q.get('specs'), e); }
 }
 const stage = document.getElementById('stage');
