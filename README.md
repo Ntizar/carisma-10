@@ -121,3 +121,34 @@ Edit). El proyecto de Pages `carisma-10` ya existe; `publicar.sh` no lo crea.
 - Sin texturas: todo es color plano + cel-shading. La boca y los ojos son geometría.
 - Sin esqueleto exportable: no hay GLB, así que no se puede llevar a Blender ni a un motor de juego.
 - Las firmas duran 1,5-4,4 s y se repiten en bucle; no hay mezcla entre firmas distintas.
+
+## Motor v2 (pasada de calidad tras el feedback)
+
+El salto no venía de cambiar de three.js, sino de cambiar el método de construcción:
+
+- **Cuerpo continuo con piel.** Torso, cuello, brazos, piernas y cabeza se generan como
+  superficies de revolución (`loft` en `src/engine2.js`) y se atan a un `THREE.Skeleton`
+  real (15 huesos, pesos por vértice con mezcla suave en hombro, codo, cadera y rodilla).
+  Los huesos son `THREE.Bone`, así que `motion.js` no cambia: `applyPose` rota los mismos
+  campos de siempre. Las mallas con piel cuelgan de un grupo propio (`R.skin`) que main.js
+  añade a la escena: si colgaran de `holder` la transformación se aplicaría dos veces.
+- **Sombreado toon propio** (`src/engine2.js`): dos escalones duros con antialias
+  (`smoothstep(0.20,0.27,nl)` y `smoothstep(0.82,0.88,nl)`), **sombra con color** (base×0.52
+  sesgada a violeta, no gris), rim ligado a la zona iluminada. El corte de sombra va alto
+  (ndl≈0.25) para que la forma se lea; en la práctica se mide: meseta 255 → meseta 175.
+- **Contorno de tinta de grosor constante**: `uT * distancia` en el shader de casco
+  invertido, con los mismos chunks de skinning, así que el borde no engorda ni desaparece
+  al alejar la cámara.
+- **Cara dibujada en shader** (`src/face2.js`): parche pegado al cráneo con SDF de ojos
+  (esclerótica, iris con degradado, pupila, dos brillos, pestaña, rabillo), cejas, boca y
+  rubor; parpadea por uniforme (`uBlink`) y el antialias se ajusta por distancia (`uAA`).
+  El fondo del parche se sombrea con la misma fórmula que la piel del cráneo → sin costura.
+  Estilos: `big`, `happy`, `sleepy`, `sharp`, `cyclops`, `visor`.
+- **Manga y antebrazo en una sola malla** con color por vértice (`toonVC`), para que el
+  codo no deje línea de unión.
+- **Flequillo de mechones**: 5 tubos afilados (`tube`) cayendo sobre la frente en vez de
+  una esfera aplastada.
+
+Pendiente (lo que aún separa esto del repo original): oclusión ambiental y sombras
+proyectadas, blendshapes de expresión, ropa como tela real (sábanas con resortes),
+pelo por mechones finos con línea de guía, y accesorios modelados en vez de compuestos.

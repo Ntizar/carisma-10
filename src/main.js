@@ -1,8 +1,8 @@
 // Escena, cámara, UI y bucle. Los personajes vienen de specs.js (qwen4) y se construyen en build.js.
 import * as THREE from '../vendor/three.module.js';
 import { CHARACTERS } from './specs.js';
-import { buildCharacter } from './build.js';
-import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js';
+import { buildCharacter } from './build.js?v=2';
+import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js?v=2';
 
 const Q = new URLSearchParams(location.search);
 const stage = document.getElementById('stage');
@@ -44,6 +44,7 @@ scene.add(floor);
 const cast = CHARACTERS.map((spec, i) => {
   const R = buildCharacter(spec);
   scene.add(R.holder);
+  if (R.skin) scene.add(R.skin);
   // sombra de contacto
   const sh = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({ color: 0x3a2c20, transparent: true, opacity: 0.16, depthWrite: false }));
   sh.rotation.x = -Math.PI / 2;
@@ -220,6 +221,7 @@ function step(dt) {
     const isFocus = state.view === 'focus' && state.focusIdx === i;
     const show = state.view === 'all' || isFocus;
     c.R.holder.visible = show; c.foot.visible = show;
+    if (c.R.skin) c.R.skin.visible = show;
     if (!show) continue;
     c.t += dt;
     const mode = state.mode;
@@ -260,7 +262,15 @@ function step(dt) {
     if (c.R.extra.wingL) c.R.extra.wingL.rotation.z = (-12 - c.pose.wing - 6 * Math.sin(state.time * 2.2 + c.seed)) * Math.PI / 180;
     if (c.R.extra.wingR) c.R.extra.wingR.rotation.z = (12 + c.pose.wing + 6 * Math.sin(state.time * 2.2 + c.seed)) * Math.PI / 180;
 
-    // parpadeo
+    // parpadeo y suavizado de la cara (los ojos se dibujan en shader)
+    if (c.R.extra.faceMat) {
+      const cyc = (state.time + c.seed * 0.7) % 3.9;
+      const bl = cyc < 0.14 ? Math.sin(Math.PI * (cyc / 0.14)) : 0;
+      c.R.extra.faceMat.uniforms.uBlink.value = Math.min(1, bl * 1.05);
+      const dCam = cam.position.distanceTo(c.R.holder.position);
+      const ppr = (window.innerHeight / (2 * Math.tan(17 * Math.PI / 180))) * (c.R.dims.headR / Math.max(0.4, dCam));
+      c.R.extra.faceMat.uniforms.uAA.value = Math.min(0.22, Math.max(0.012, 1.1 / Math.max(4, 0.21 * ppr)));
+    }
     if (c.R.extra.eyeL.length && !['visor', 'happy'].includes(c.spec.face.eyes)) {
       const cyc = (state.time + c.seed) % 3.7;
       const bl = cyc < 0.13 ? 0.08 : 1;
