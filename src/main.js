@@ -1,8 +1,8 @@
 // Escena, cámara, UI y bucle. Los personajes vienen de specs.js (qwen4) y se construyen en build.js.
 import * as THREE from '../vendor/three.module.js';
 import { CHARACTERS } from './specs.js';
-import { buildCharacter } from './build.js?v=3';
-import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js?v=3';
+import { buildCharacter } from './build.js?v=4';
+import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js?v=4';
 
 const Q = new URLSearchParams(location.search);
 
@@ -34,6 +34,9 @@ renderer.setPixelRatio(Q.get('shot') ? 1 : Math.min(2, window.devicePixelRatio |
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
+// sombras proyectadas de verdad (la mancha de contacto sigue estando para el apoyo)
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -43,7 +46,15 @@ const cam = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeig
 scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a892, 1.05));
 const key = new THREE.DirectionalLight(0xfff4e2, 1.35);
 key.position.set(-3.2, 6.5, 5.2);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -9; key.shadow.camera.right = 9;
+key.shadow.camera.top = 9; key.shadow.camera.bottom = -9;
+key.shadow.camera.near = 1; key.shadow.camera.far = 40;
+key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
+key.shadow.radius = 2.2;
 scene.add(key);
+scene.add(key.target); key.target.position.set(0, 0.9, 0);
 const fill = new THREE.DirectionalLight(0xbfd8ff, 0.4);
 fill.position.set(4, 2.4, -3);
 scene.add(fill);
@@ -62,11 +73,27 @@ floorTex.colorSpace = THREE.SRGBColorSpace;
 const floor = new THREE.Mesh(new THREE.CircleGeometry(26, 64), new THREE.MeshBasicMaterial({ map: floorTex }));
 floor.rotation.x = -Math.PI / 2;
 scene.add(floor);
+// capa transparente que solo recibe la sombra proyectada (el suelo es MeshBasic)
+const shadowCatcher = new THREE.Mesh(
+  new THREE.PlaneGeometry(60, 60),
+  new THREE.ShadowMaterial({ color: 0x3a2a1c, opacity: 0.28, transparent: true, depthWrite: false })
+);
+shadowCatcher.rotation.x = -Math.PI / 2;
+shadowCatcher.position.y = 0.006;
+shadowCatcher.receiveShadow = true;
+scene.add(shadowCatcher);
 
 // ---------- construcción de los 10
 const cast = SPECS.map((spec, i) => {
   const R = buildCharacter(spec);
   scene.add(R.holder);
+  // los personajes proyectan sombra; el parche de la cara y las sombras de contacto no
+  for (const g of [R.holder, R.skin]) {
+    if (!g) continue;
+    g.traverse((o) => {
+      if (o.isMesh && !o.userData.noShadow) { o.castShadow = true; o.frustumCulled = false; }
+    });
+  }
   if (R.skin) scene.add(R.skin);
   // sombra de contacto
   const sh = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({ color: 0x3a2c20, transparent: true, opacity: 0.16, depthWrite: false }));

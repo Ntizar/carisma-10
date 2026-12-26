@@ -189,3 +189,20 @@ también lee `OPENAI_BASE_URL`), `--clave-env` (qué variable usar), `--n`, `--t
 El **menú de parámetros** que ve el modelo (proporciones, estilos de pelo, tocados, extras,
 estilos de marcha…) está en `tools/prompt-fichas.txt`. Si añades un tocado o un extra nuevo
 al motor, añádelo también ahí: es el contrato entre el modelo y `build.js`.
+
+## Ideas imposibles (prompt v2)
+
+Con el prompt v1 los modelos convergían: chef, bruja, robot, fantasma, forzudo, bailarín... da igual
+el modelo. `tools/prompt-fichas.txt` ahora lista esos arquetipos como **prohibidos** y exige, por
+personaje: un oficio que no existe (`world` + `epithet`), un contraste absurdo entre arquetipo y
+accesorio, una `silhouette` descrita en 4-8 palabras, paleta dominante única con acento ácido y un
+gesto de movimiento que se recuerde. Además el menú del motor creció para que esas ideas se puedan
+construir: tocados `megaphone`, `lampshade`, `bucket`, `teapot` y extras `kite`, `flag`, `sign`.
+
+Ejemplos reales con qwen4-max y el prompt v2 (`fichas/qwen4-max-v2.json`): descorchadora de
+tormentas, empadronador de charcos, aduanera de suspiros, peluquera de tornados, afilador de
+silencios, veterinaria de ascensores, intérprete de estornudos, embajadora de los lunes,
+planchadora de arrugas del tiempo y descifradora de grafitis del futuro.
+
+Comparador: `python3 tools/comparar.py` (genera la hoja de contacto de un JSON de fichas contra el
+visor que esté sirviendo en http://127.0.0.1:8787).

@@ -174,7 +174,8 @@ export function loft(rings, seg = 18, opts = {}) {
     const r = rings[i], cx = r.cx || 0, cz = r.cz || 0;
     for (let j = 0; j < seg; j++) {
       const a = (j / seg) * Math.PI * 2;
-      pos.push(cx + Math.sin(a) * r.rx, r.y, cz + Math.cos(a) * r.rz);
+      const k = opts.pleats ? 1 + (r.w || 0) * Math.cos(opts.pleats * a) : 1;
+      pos.push(cx + Math.sin(a) * r.rx * k, r.y, cz + Math.cos(a) * r.rz * k);
     }
   }
   for (let i = 0; i < n - 1; i++) {

@@ -1,5 +1,16 @@
 Eres director de arte de un estudio de personajes 3D estilizados (estilo anime/cartoon cel-shading, cuerpo construido por código). Diseña **10 personajes ORIGINALES** (nada de copias de personajes con copyright) con MUCHO CARISMA y totalmente distintos entre sí: silueta, arquetipo, paleta, edad aparente, proporciones, carácter y forma de moverse.
 
+LO TÍPICO ESTÁ PROHIBIDO. Ya los tenemos hechos y NO los queremos otra vez:
+chef, bruja con escoba, robot con antena, fantasma, forzudo, bailarina, hada con alas, barón o vampiro con paraguas, samurái o espadachín con espada, ninja, pirata, vaquero, detective, mago con sombrero de copa, astronauta, dragón, gato o animal-humanoide, caballero con casco, médico o boticario, panadero, músico con guitarra, deportista, monje, abuela, niña con coletas, anciano sabio con bastón, realeza con corona.
+Si tu idea se puede resumir en una palabra ("un pirata"), bórrala y busca otra.
+
+CÓMO SE HACE UNA IDEA INCREÍBLE (obligatorio en cada personaje):
+1. **Oficio que no existe**: el `world` y el `epithet` deben nombrar algo que nadie espera. Son del tipo: afinador de nubes, barrendero de eclipses, notario de sueños, cobrador de tiempo, cazador de ecos, fontanero de volcanes, crítico de siestas, arquitecto de espejos.
+2. **Contraste absurdo**: el tocado y los extras deben CHOCAR con el arquetipo. Un ser de las profundidades con una tetera; una máquina de vapor con sombrero de paja; una titiritera con un megáfono más grande que ella. Nunca el accesorio obvio ("espada para el guerrero").
+3. **Silueta reconocible**: en `silhouette` describe en 4-8 palabras la FORMA en negro puro (ej. "joroba con cono en la cabeza y manivela", "tres bolas apiladas y un asa"). Al menos 4 de los 10 tienen que leerse solo por la silueta, con proporciones extremas (altura < 1.05 o > 2.0, cabeza > 1.5 o < 0.95, o piernas `ghost`/`hover`).
+4. **Una paleta dominante distinta por personaje**, de 3 colores, con UN acento ácido (amarillo flúor, magenta, lima, cian, naranja). Prohibido repetir color dominante entre personajes.
+5. **Un gesto imposible**: la `motionNote` describe un movimiento que se recuerda (arrastra un pie, camina como si cada paso le costara el doble, avanza a saltitos de rana, se gira entero en cada paso). Tiene que poder lograrse con los parámetros de `motion`.
+
 Cada personaje se construye con el siguiente MENÚ de parámetros. Usa SOLO valores de este menú (son los que el motor sabe dibujar y animar):
 
 build:
@@ -14,9 +25,9 @@ colors (hex #rrggbb, elige paletas muy distintas entre personajes):
   skin, hair, top, bottom, accent, eye, shoe
 hair.style: uno de "spiky" | "bob" | "long" | "twintails" | "ponytail" | "bun" | "mohawk" | "afro" | "curly" | "bald" | "hood"
 hair.length: 0 a 1
-headgear: uno de "none" | "cap" | "topHat" | "witchHat" | "chefHat" | "crown" | "helmet" | "halo" | "headband" | "headphones" | "horns" | "antenna" | "beanie" | "beret" | "paperBag"
+headgear: uno de "none" | "cap" | "topHat" | "witchHat" | "chefHat" | "crown" | "helmet" | "halo" | "headband" | "headphones" | "horns" | "antenna" | "beanie" | "beret" | "paperBag" | "megaphone" | "lampshade" | "bucket" | "teapot"
 face: { glasses: "none"|"round"|"shades"|"visor", facial: "none"|"mustache"|"goatee"|"full", eyes: "big"|"sharp"|"sleepy"|"happy"|"visor"|"cyclops", blush: 0 a 1 }
-extras: lista de 0 a 3 de: "cape", "scarf", "wings", "tail", "backpack", "sword", "broom", "umbrella", "balloon", "guitar", "lantern", "medal", "toolbox", "floatOrbs"
+extras: lista de 0 a 3 de: "cape", "scarf", "wings", "tail", "backpack", "sword", "broom", "umbrella", "balloon", "guitar", "lantern", "medal", "toolbox", "floatOrbs", "kite", "flag", "sign"
 
 motion (esto define cómo se mueve):
   style: uno de "heavy" | "bouncy" | "elegant" | "sneaky" | "robotic" | "dreamy" | "hyper" | "stoic" | "groovy" | "dainty"
@@ -33,10 +44,10 @@ motion (esto define cómo se mueve):
 
 Reglas:
 - Los 10 deben ser radicalmente diferentes: ningún arquetipo repetido, ninguna paleta dominante repetida, y como mucho 3 humanoides "normales"; el resto usa proporciones/estilos de pierna/levitación distintos.
-- Mezcla edades (niño, adolescente, adulto, anciano), mundos (samurái, cocina, espacio, brujería, deporte, oficina, fantasía, robot, mascota...).
+- Mezcla edades (niño, adolescente, adulto, anciano) y oficios imposibles; nada de mundos genéricos.
 - Nada de personajes famosos existentes; originales y memorables.
-- Cada uno con una frase corta de carisma en español, dicha con su voz.
+- Cada uno con una frase corta de carisma en español, dicha con su voz (sin la palabra que nombra su arquetipo).
 - "motionNote": una frase en español, concreta, describiendo cómo camina/se mueve (ej. "Pisa fuerte, se balancea como un gorila y frena con el talón").
 
 Devuelve SOLO JSON válido con esta forma exacta:
-{"characters":[{"id":"slug","name":"...","epithet":"...","age":"...","world":"...","personality":"3 adjetivos","catchphrase":"...","bio":"1 frase","build":{...},"colors":{...},"hair":{...},"headgear":"...","face":{...},"extras":[...],"motion":{...},"motionNote":"..."}]}
+{"characters":[{"id":"slug","name":"...","epithet":"...","age":"...","world":"...","silhouette":"...","personality":"3 adjetivos","catchphrase":"...","bio":"1 frase","build":{...},"colors":{...},"hair":{...},"headgear":"...","face":{...},"extras":[...],"motion":{...},"motionNote":"..."}]}

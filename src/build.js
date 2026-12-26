@@ -3,8 +3,8 @@
 // procedurales, esqueleto rígido jerárquico, cel-shading con contorno de tinta.
 import * as THREE from '../vendor/three.module.js';
 
-import { toon, ink, setInkWidth, loft, tube, skinPart, makeSkeleton, smooth } from './engine2.js?v=3';
-import { makeFace } from './face2.js?v=3';
+import { toon, ink, setInkWidth, loft, tube, skinPart, makeSkeleton, smooth } from './engine2.js?v=4';
+import { makeFace } from './face2.js?v=4';
 
 const SPH = new THREE.SphereGeometry(1, 22, 16);
 const HEMI = new THREE.SphereGeometry(1, 22, 10, 0, Math.PI * 2, 0, Math.PI * 0.5);
@@ -194,9 +194,9 @@ export function buildCharacter(spec) {
     for (let i = 0; i <= 7; i++) {
       const t = i / 7;
       const r = r0 + (r1 - r0) * Math.pow(t, 0.8);
-      sRings.push({ y: 0.01 * H - cfg.hem * t, rx: r, rz: r * (0.84 + 0.10 * t) });
+      sRings.push({ y: 0.01 * H - cfg.hem * t, rx: r, rz: r * (0.84 + 0.10 * t), w: 0.115 * Math.pow(t, 1.35) });
     }
-    const skirt = part(hips, loft(sRings, 22), cfg.col, { out: false });
+    const skirt = part(hips, loft(sRings, 44, { pleats: 11 }), cfg.col, { out: false });
     // vuelo acampanado (elipsoide achatado) para más volumen
     if (LEGSTYLE === 'tutu') {
       part(hips, SPH, cfg.col, { p: [0, -cfg.hem * 0.55, 0], s: [hipHW * cfg.wide * 1.02, cfg.hem * 0.55, hipHW * cfg.wide * 0.86] });
@@ -283,6 +283,7 @@ export function buildCharacter(spec) {
       brow: flatten(HAIR, 0.72), mouth: '#8c3f42',
       blush: '#ff8b9a', blushAmt: face.blush > 0.05 ? Math.min(0.85, face.blush * 0.85) : 0,
     });
+    f.mesh.userData.noShadow = true;
     headCore.add(f.mesh);
     R.extra.faceMat = f.mat;
   }
@@ -499,12 +500,71 @@ export function buildCharacter(spec) {
       part(headCore, ROUNDBOX(RA * 0.5, RA * 0.06, RA * 0.06), '#7b6240', { p: [0, -RA * 0.55, RA * 1.0], out: false });
       break;
     }
+    case 'megaphone': {
+      // megáfono tumbado sobre la cabeza, apuntando al frente-arriba
+      const mg = group(headG, [0, RA * 1.62, RA * 0.02]);
+      mg.rotation.set(-46 * D, 0, 0);
+      part(mg, TAPER(RA * 0.66, RA * 0.16, RA * 1.12), ACC, { p: [0, 0, RA * 0.48], r: [90, 0, 0] });
+      part(mg, CYL, '#2b2b33', { p: [0, 0, RA * 1.02], s: [RA * 0.64, RA * 0.04, RA * 0.64], r: [90, 0, 0], out: false });
+      part(mg, SPH, flatten(ACC, 0.8), { p: [0, -RA * 0.22, -RA * 0.06], s: [RA * 0.26, RA * 0.26, RA * 0.3] });
+      break;
+    }
+    case 'lampshade': {
+      part(headG, TAPER(RA * 0.44, RA * 1.08, RA * 1.32, 24), ACC, { p: [0, RA * 1.5, 0] });
+      part(headG, SPH, '#fff3c4', { p: [0, RA * 1.16, 0], s: [RA * 0.3, RA * 0.3, RA * 0.3], out: false });
+      part(headG, TOR, flatten(ACC, 0.72), { p: [0, RA * 0.95, 0], s: [RA * 1.1, RA * 1.1, RA * 0.3], r: [90, 0, 0], out: false });
+      break;
+    }
+    case 'bucket': {
+      part(headG, TAPER(RA * 1.04, RA * 1.18, RA * 0.95, 20), ACC, { p: [0, RA * 1.33, 0] });
+      part(headG, TOR, flatten(ACC, 0.7), { p: [0, RA * 1.92, 0], s: [RA * 0.88, RA * 0.88, RA * 0.3], r: [90, 0, 0], out: false });
+      part(headG, TORARC, '#cfd6dd', { p: [0, RA * 1.88, 0], s: [RA * 0.96, RA * 0.96, RA * 0.4], r: [0, 0, 90], out: false });
+      break;
+    }
+    case 'teapot': {
+      part(headG, SPH, ACC, { p: [0, RA * 1.62, 0], s: [RA * 0.7, RA * 0.6, RA * 0.7] });
+      part(headG, TOR, flatten(ACC, 0.7), { p: [0, RA * 1.88, 0], s: [RA * 0.42, RA * 0.42, RA * 0.34], r: [90, 0, 0], out: false });
+      part(headG, SPH, flatten(ACC, 0.8), { p: [0, RA * 2.0, 0], s: [RA * 0.14, RA * 0.14, RA * 0.14], out: false });
+      part(headG, TAPER(RA * 0.12, RA * 0.2, RA * 0.46), ACC, { p: [RA * 0.86, RA * 1.6, 0], r: [0, 0, -64] });
+      part(headG, TOR, ACC, { p: [-RA * 0.78, RA * 1.66, 0], s: [RA * 0.34, RA * 0.34, RA * 0.46], out: false });
+      part(headG, SPH, flatten(ACC, 0.55), { p: [0, RA * 1.62, RA * 0.58], s: [RA * 0.15, RA * 0.15, RA * 0.06], out: false });
+      break;
+    }
   }
 
   // ---------- extras
   const extras = spec.extras || [];
   for (const ex of extras) {
     switch (ex) {
+      case 'kite': {
+        const k = group(haR, [0, -handR * 0.5, 0]);
+        chain(k, 'x', 26, 5, 1.4);
+        const dia = new THREE.OctahedronGeometry(1, 0);
+        part(k, dia, ACC, { p: [0.15 * H, 0.5 * H, -0.02 * H], s: [0.15 * H, 0.23 * H, 0.032 * H], r: [0, 0, 14] });
+        part(k, tube([[0, 0, 0], [0.07 * H, 0.2 * H, 0], [0.15 * H, 0.38 * H, -0.02 * H]],
+          [[0.005 * H, 0.005 * H], [0.004 * H, 0.004 * H], [0.004 * H, 0.004 * H]], 6), '#efe7d6', { out: false });
+        R.extra.kite = k;
+        break;
+      }
+      case 'flag': {
+        const fl = group(haR, [0, -handR * 0.5, 0]);
+        fl.rotation.set(0, 0, -7 * D);
+        part(fl, CYL, '#8a5a2b', { p: [0, 0.34 * H, 0], s: [0.013 * H, 0.9 * H, 0.013 * H] });
+        const cloth = group(fl, [0.008 * H, 0.7 * H, 0]);
+        chain(cloth, 'x', 52, 5, 2.6);
+        part(cloth, ROUNDBOX(0.32 * H, 0.22 * H, 0.01 * H), ACC, { p: [0.16 * H, -0.11 * H, 0] });
+        R.extra.flag = cloth;
+        break;
+      }
+      case 'sign': {
+        const sg = group(haL, [0, -handR * 0.5, 0]);
+        sg.rotation.set(0, 0, 5 * D);
+        part(sg, CYL, '#8a5a2b', { p: [0, 0.14 * H, 0], s: [0.013 * H, 0.66 * H, 0.013 * H] });
+        part(sg, ROUNDBOX(0.34 * H, 0.24 * H, 0.022 * H), ACC, { p: [0, 0.5 * H, RA * 0.02] });
+        part(sg, ROUNDBOX(0.27 * H, 0.17 * H, 0.03 * H), '#f6efdd', { p: [0, 0.5 * H, RA * 0.03], out: false });
+        R.extra.sign = sg;
+        break;
+      }
       case 'cape': {
         const cape = group(torso, [0, torsoLen * 0.92, -chestHW * 0.66]);
         chain(cape, 'x', 46, 5, 2.2);

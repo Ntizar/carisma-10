@@ -31,7 +31,7 @@ import urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PROMPT = open(os.path.join(AQUI, "prompt-fichas.txt"), encoding="utf-8").read()
 
-CAMPOS = ["id", "name", "epithet", "age", "world", "personality", "catchphrase", "bio",
+CAMPOS = ["id", "name", "epithet", "age", "world", "silhouette", "personality", "catchphrase", "bio",
           "build", "colors", "hair", "headgear", "face", "extras", "motion", "motionNote"]
 OBLIGATORIOS = ["id", "build", "colors", "hair", "face", "motion"]
 
@@ -136,23 +136,27 @@ def main():
         sys.exit(f"falta la clave: export {a.clave_env}=...")
 
     prompt = prompt_para(a.n)
-    r = None
+    obj = None
     for intento in range(a.reintentos + 1):
+        r = None
         try:
             r = pedir(a.endpoint, clave, a.modelo, prompt, a.temperatura, a.max_tokens)
-            break
         except urllib.error.HTTPError as e:
             print(f"HTTP {e.code}: {e.read()[:500].decode(errors='replace')}", file=sys.stderr)
         except Exception as e:  # noqa: BLE001
             print(f"error: {e}", file=sys.stderr)
+        if r:
+            print("uso:", r.get("usage"))
+            try:
+                obj = trocear_json(r["choices"][0]["message"]["content"])
+                break
+            except Exception as e:  # noqa: BLE001 — un JSON cortado se reintenta, no se da por bueno
+                print(f"respuesta no válida (intento {intento + 1}): {e}", file=sys.stderr)
         if intento < a.reintentos:
             time.sleep(5 * (intento + 1))
-    if r is None:
-        sys.exit("no hubo respuesta")
+    if obj is None:
+        sys.exit("no hubo respuesta válida")
 
-    msg = r["choices"][0]["message"]["content"]
-    print("uso:", r.get("usage"))
-    obj = trocear_json(msg)
     chars = obj.get("characters", obj) if isinstance(obj, dict) else obj
     chars = limpiar(chars, a.n)
     if not chars:

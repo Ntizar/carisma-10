@@ -1,0 +1,602 @@
+{
+ "modelo": "deepseek-v4-flash",
+ "generado": "2026-12-26T21:32:06Z",
+ "characters": [
+  {
+   "id": "maestro-tetsu",
+   "name": "Maestro Tetsu",
+   "epithet": "El Filo Que Susurra",
+   "age": "68 años",
+   "world": "Dojo de montaña",
+   "personality": "sereno, terco, protector",
+   "catchphrase": "«Despacio... el acero también escucha.»",
+   "bio": "Veterano espadachín retirado que ahora enseña a los niños del pueblo a no tener prisa.",
+   "build": {
+    "height": 1.28,
+    "head": 1.12,
+    "shoulders": 1.02,
+    "chest": 0.94,
+    "waist": 0.98,
+    "hips": 0.92,
+    "belly": 0.18,
+    "arms": 0.86,
+    "legs": 0.84,
+    "legStyle": "robe"
+   },
+   "colors": {
+    "skin": "#e3b287",
+    "hair": "#d9d9d9",
+    "top": "#33446b",
+    "bottom": "#2a2740",
+    "accent": "#c8372d",
+    "eye": "#4a3a2a",
+    "shoe": "#6b4a2f"
+   },
+   "hair": {
+    "style": "bald",
+    "length": 0
+   },
+   "headgear": "headband",
+   "face": {
+    "glasses": "none",
+    "facial": "mustache",
+    "eyes": "sleepy",
+    "blush": 0
+   },
+   "extras": [
+    "sword",
+    "lantern"
+   ],
+   "motion": {
+    "style": "stoic",
+    "speed": 0.7,
+    "cadence": 0.9,
+    "stride": 0.95,
+    "bounce": 0.15,
+    "lean": 3,
+    "armSwing": 0.25,
+    "sway": 0.12,
+    "tiptoe": 0.15,
+    "float": 0,
+    "signature": "bow"
+   },
+   "motionNote": "Camina despacio y muy recto, con la mano en la vaina, y frena en seco inclinando apenas la cabeza."
+  },
+  {
+   "id": "pimienta",
+   "name": "Pimienta",
+   "epithet": "El Chef de los Siete Sorbos",
+   "age": "9 años",
+   "world": "Cocina de barrio",
+   "personality": "impaciente, creativo, dicharachero",
+   "catchphrase": "«¡Que hierva ya! Bueno, ¡que hierva bien!»",
+   "bio": "Mini chef que dirige la cocina de su abuela como si fuera un campo de batalla de sartenes.",
+   "build": {
+    "height": 1.15,
+    "head": 1.62,
+    "shoulders": 0.9,
+    "chest": 1.06,
+    "waist": 1.12,
+    "hips": 1.0,
+    "belly": 0.56,
+    "arms": 1.06,
+    "legs": 1.0,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#f0c39a",
+    "hair": "#2a1a12",
+    "top": "#f4efe2",
+    "bottom": "#3b3b45",
+    "accent": "#e03a2b",
+    "eye": "#2f8a4a",
+    "shoe": "#7a4a2a"
+   },
+   "hair": {
+    "style": "spiky",
+    "length": 0.35
+   },
+   "headgear": "chefHat",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "big",
+    "blush": 0.7
+   },
+   "extras": [
+    "toolbox"
+   ],
+   "motion": {
+    "style": "bouncy",
+    "speed": 1.25,
+    "cadence": 1.5,
+    "stride": 0.82,
+    "bounce": 1.1,
+    "lean": 7,
+    "armSwing": 1.2,
+    "sway": 0.45,
+    "tiptoe": 0.35,
+    "float": 0,
+    "signature": "jump"
+   },
+   "motionNote": "Da pasitos rápidos y saltarines, como si las baldosas quemaran, y agita los brazos antes de frenar con las puntas de los pies."
+  },
+  {
+   "id": "marga-sombratinta",
+   "name": "Marga Sombratinta",
+   "epithet": "La Bruja Que No Toca el Suelo",
+   "age": "19 años (dice que 300)",
+   "world": "Pantano de tinta",
+   "personality": "sarcástica, curiosa, teatral",
+   "catchphrase": "«¿Magia? No, cariño, eso era trampa.»",
+   "bio": "Bruja joven que colecciona hechizos a medio terminar y los termina cuando se aburre.",
+   "build": {
+    "height": 1.62,
+    "head": 1.08,
+    "shoulders": 0.92,
+    "chest": 0.98,
+    "waist": 0.84,
+    "hips": 1.04,
+    "belly": 0,
+    "arms": 0.84,
+    "legs": 0.92,
+    "legStyle": "dress"
+   },
+   "colors": {
+    "skin": "#b98cd9",
+    "hair": "#1e2742",
+    "top": "#2b1b40",
+    "bottom": "#1a1228",
+    "accent": "#7cf2a8",
+    "eye": "#a6ff6e",
+    "shoe": "#1a1228"
+   },
+   "hair": {
+    "style": "long",
+    "length": 0.9
+   },
+   "headgear": "witchHat",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "sharp",
+    "blush": 0.2
+   },
+   "extras": [
+    "broom",
+    "floatOrbs"
+   ],
+   "motion": {
+    "style": "dreamy",
+    "speed": 0.95,
+    "cadence": 0.8,
+    "stride": 0.7,
+    "bounce": 0.2,
+    "lean": 1,
+    "armSwing": 0.3,
+    "sway": 0.8,
+    "tiptoe": 0.45,
+    "float": 0.9,
+    "signature": "float"
+   },
+   "motionNote": "Flota un palmo sobre la hierba y se desliza con la falda y el pelo llegando un instante tarde, como si el aire se abriera a su paso."
+  },
+  {
+   "id": "buro-bot-9",
+   "name": "Buro-Bot 9",
+   "epithet": "El Empleado del Turno Infinito",
+   "age": "Modelo de hace 12 ciclos",
+   "world": "Oficina orbital",
+   "personality": "formal, resignado, meticuloso",
+   "catchphrase": "«He rellenado el formulario... por triplicado.»",
+   "bio": "Robot de oficina que sostiene la burocracia de una estación espacial con café reciclado y paciencia infinita.",
+   "build": {
+    "height": 1.78,
+    "head": 1.05,
+    "shoulders": 1.28,
+    "chest": 1.22,
+    "waist": 0.94,
+    "hips": 1.0,
+    "belly": 0.05,
+    "arms": 1.12,
+    "legs": 0.95,
+    "legStyle": "hover"
+   },
+   "colors": {
+    "skin": "#9fb3c8",
+    "hair": "#4a5a6a",
+    "top": "#d9dee2",
+    "bottom": "#5b6670",
+    "accent": "#ffb347",
+    "eye": "#57e0c0",
+    "shoe": "#3a424a"
+   },
+   "hair": {
+    "style": "bald",
+    "length": 0
+   },
+   "headgear": "headphones",
+   "face": {
+    "glasses": "visor",
+    "facial": "none",
+    "eyes": "sleepy",
+    "blush": 0
+   },
+   "extras": [
+    "backpack"
+   ],
+   "motion": {
+    "style": "robotic",
+    "speed": 1.0,
+    "cadence": 1.35,
+    "stride": 0.78,
+    "bounce": 0.08,
+    "lean": 2,
+    "armSwing": 0.5,
+    "sway": 0.05,
+    "tiptoe": 0,
+    "float": 0.35,
+    "signature": "wave"
+   },
+   "motionNote": "Se desliza sobre su base magnética con pausas exactas entre paso y paso, la cabeza girando en seco para revisar cada pasillo."
+  },
+  {
+   "id": "zancada",
+   "name": "Zancada",
+   "epithet": "La Gigante de Buen Corazón",
+   "age": "17 años",
+   "world": "Instituto y pista de atletismo",
+   "personality": "dulce, despistada, competitiva",
+   "catchphrase": "«¿Perdón? ¡Ah, ya, que soy muy grande!»",
+   "bio": "Atleta adolescente que rompe récords de salto sin darse cuenta de que ya ha llegado a la meta.",
+   "build": {
+    "height": 2.1,
+    "head": 0.9,
+    "shoulders": 1.12,
+    "chest": 1.0,
+    "waist": 0.84,
+    "hips": 0.92,
+    "belly": 0.02,
+    "arms": 1.18,
+    "legs": 1.35,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#9b5c34",
+    "hair": "#3a2a22",
+    "top": "#ff7a59",
+    "bottom": "#1e9e9e",
+    "accent": "#ffd166",
+    "eye": "#2f9aa0",
+    "shoe": "#f2f2f2"
+   },
+   "hair": {
+    "style": "ponytail",
+    "length": 0.8
+   },
+   "headgear": "headband",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "happy",
+    "blush": 0.4
+   },
+   "extras": [
+    "medal"
+   ],
+   "motion": {
+    "style": "groovy",
+    "speed": 1.15,
+    "cadence": 0.85,
+    "stride": 1.5,
+    "bounce": 0.7,
+    "lean": 5,
+    "armSwing": 1.1,
+    "sway": 0.35,
+    "tiptoe": 0.25,
+    "float": 0,
+    "signature": "flex"
+   },
+   "motionNote": "Cruza la pista en zancadas larguísimas y perezosas, con un rebote suave y los brazos columpiándose tarde, como si el aire le pesara."
+  },
+  {
+   "id": "glorp",
+   "name": "Glorp",
+   "epithet": "El Polizón de la Nave",
+   "age": "Cría (tres lunas)",
+   "world": "Nave nodriza de reparto",
+   "personality": "glotón, ruidoso, cariñoso",
+   "catchphrase": "«¡Glorp! ... Eso significa hola, y también hambre.»",
+   "bio": "Mascota gelatinosa que se coló en una nave de reparto espacial y ahora es la jefa de facto.",
+   "build": {
+    "height": 0.96,
+    "head": 1.74,
+    "shoulders": 0.8,
+    "chest": 1.42,
+    "waist": 1.5,
+    "hips": 1.38,
+    "belly": 0.85,
+    "arms": 0.74,
+    "legs": 0.78,
+    "legStyle": "ghost"
+   },
+   "colors": {
+    "skin": "#63d8e8",
+    "hair": "#ff5fa2",
+    "top": "#ff5fa2",
+    "bottom": "#7a3fc2",
+    "accent": "#ffe14a",
+    "eye": "#1a1a2e",
+    "shoe": "#ff9a3c"
+   },
+   "hair": {
+    "style": "bald",
+    "length": 0
+   },
+   "headgear": "antenna",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "cyclops",
+    "blush": 0.5
+   },
+   "extras": [
+    "floatOrbs",
+    "balloon"
+   ],
+   "motion": {
+    "style": "hyper",
+    "speed": 1.6,
+    "cadence": 1.6,
+    "stride": 0.65,
+    "bounce": 1.4,
+    "lean": 9,
+    "armSwing": 1.5,
+    "sway": 0.9,
+    "tiptoe": 0.4,
+    "float": 0.55,
+    "signature": "spin"
+   },
+   "motionNote": "Rebota y zigzaguea sin parar, con la cola gelatinosa ondulando detrás y giros completos cada vez que ve algo brillante."
+  },
+  {
+   "id": "tona-la-grua",
+   "name": "Tona la Grúa",
+   "epithet": "La Que Levanta lo Imposible",
+   "age": "41 años",
+   "world": "Obra en las afueras",
+   "personality": "leal, bruta, risueña",
+   "catchphrase": "«Aparta, chiquillo, que esto lo cargo yo.»",
+   "bio": "Operaria de grúa y mecánica que arregla grúas, camiones y discusiones familiares con la misma mano.",
+   "build": {
+    "height": 2.0,
+    "head": 0.94,
+    "shoulders": 1.48,
+    "chest": 1.44,
+    "waist": 1.34,
+    "hips": 1.24,
+    "belly": 0.58,
+    "arms": 1.44,
+    "legs": 1.3,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#d99a6c",
+    "hair": "#8a3a1a",
+    "top": "#f2a531",
+    "bottom": "#3c4a3a",
+    "accent": "#e84a2a",
+    "eye": "#4a7a3a",
+    "shoe": "#2a2a2a"
+   },
+   "hair": {
+    "style": "bun",
+    "length": 0.6
+   },
+   "headgear": "helmet",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "sharp",
+    "blush": 0.35
+   },
+   "extras": [
+    "toolbox"
+   ],
+   "motion": {
+    "style": "heavy",
+    "speed": 0.78,
+    "cadence": 0.85,
+    "stride": 0.95,
+    "bounce": 0.35,
+    "lean": 8,
+    "armSwing": 0.65,
+    "sway": 0.95,
+    "tiptoe": 0,
+    "float": 0,
+    "signature": "stomp"
+   },
+   "motionNote": "Pisa plano y fuerte, meciéndose de lado a lado como un barco, y cada paso hace temblar un poco la obra."
+  },
+  {
+   "id": "musarana",
+   "name": "Musaraña",
+   "epithet": "La Sombra del Mercadillo",
+   "age": "23 años",
+   "world": "Mercado nocturno",
+   "personality": "burlona, ágil, desconfiada",
+   "catchphrase": "«¿Esto? Siempre ha sido mío. Pregúntale a tu bolsillo.»",
+   "bio": "Ladrona de poca monta que devuelve lo robado cuando la historia le parece aburrida.",
+   "build": {
+    "height": 1.42,
+    "head": 1.18,
+    "shoulders": 0.84,
+    "chest": 0.92,
+    "waist": 0.78,
+    "hips": 0.94,
+    "belly": 0,
+    "arms": 0.82,
+    "legs": 0.92,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#c97a5a",
+    "hair": "#12302f",
+    "top": "#173d3c",
+    "bottom": "#0d2222",
+    "accent": "#b6ff3a",
+    "eye": "#ffd23a",
+    "shoe": "#2a2a2a"
+   },
+   "hair": {
+    "style": "hood",
+    "length": 0.5
+   },
+   "headgear": "none",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "sharp",
+    "blush": 0
+   },
+   "extras": [
+    "cape",
+    "scarf"
+   ],
+   "motion": {
+    "style": "sneaky",
+    "speed": 1.3,
+    "cadence": 1.05,
+    "stride": 0.72,
+    "bounce": 0.18,
+    "lean": 11,
+    "armSwing": 0.4,
+    "sway": 0.6,
+    "tiptoe": 0.9,
+    "float": 0,
+    "signature": "groove"
+   },
+   "motionNote": "Camina agachada y de puntillas, con pasos cortos y silenciosos, y suelta un contoneo burlón justo antes de desaparecer."
+  },
+  {
+   "id": "lirio",
+   "name": "Lirio",
+   "epithet": "La Hada del Invernadero",
+   "age": "Parece una niña de 10; dice tener 180",
+   "world": "Invernadero mágico",
+   "personality": "tímida, insistente, adorable",
+   "catchphrase": "«Shhh... las plantas están dormidas.»",
+   "bio": "Hada jardinera diminuta que riega flores imposibles y regaña a quien pisa el musgo.",
+   "build": {
+    "height": 1.06,
+    "head": 1.56,
+    "shoulders": 0.82,
+    "chest": 0.94,
+    "waist": 0.86,
+    "hips": 0.9,
+    "belly": 0.05,
+    "arms": 0.78,
+    "legs": 0.86,
+    "legStyle": "skirt"
+   },
+   "colors": {
+    "skin": "#ffe0cf",
+    "hair": "#ffb3c7",
+    "top": "#fff4e0",
+    "bottom": "#bfe8d8",
+    "accent": "#ff7aa8",
+    "eye": "#5ac8b0",
+    "shoe": "#ff9ec2"
+   },
+   "hair": {
+    "style": "twintails",
+    "length": 0.55
+   },
+   "headgear": "none",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "happy",
+    "blush": 0.8
+   },
+   "extras": [
+    "wings",
+    "lantern"
+   ],
+   "motion": {
+    "style": "dainty",
+    "speed": 1.05,
+    "cadence": 1.35,
+    "stride": 0.65,
+    "bounce": 0.45,
+    "lean": 3,
+    "armSwing": 0.5,
+    "sway": 0.7,
+    "tiptoe": 0.85,
+    "float": 0.5,
+    "signature": "spin"
+   },
+   "motionNote": "Da pasitos menudísimos de puntillas, como si pisara pétalos, y se mece en el aire con un leve aleteo antes de cada paso."
+  },
+  {
+   "id": "baron-plumon",
+   "name": "Barón Plumón",
+   "epithet": "El Mayordomo del Salón Negro",
+   "age": "52 años (dice que 40)",
+   "world": "Mansión-hotel de lujo",
+   "personality": "protocolario, irónico, impecable",
+   "catchphrase": "«El té se sirve a las cinco. Usted llegó a las cinco y un segundo.»",
+   "bio": "Pingüino mayordomo que dirige el servicio del hotel con aletas de hierro y una paciencia de hielo.",
+   "build": {
+    "height": 1.34,
+    "head": 1.34,
+    "shoulders": 0.95,
+    "chest": 1.1,
+    "waist": 1.12,
+    "hips": 1.06,
+    "belly": 0.68,
+    "arms": 0.76,
+    "legs": 0.8,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#1c2230",
+    "hair": "#2a3040",
+    "top": "#f4f4f0",
+    "bottom": "#1a1a22",
+    "accent": "#b3202e",
+    "eye": "#ffd34a",
+    "shoe": "#ff8a2a"
+   },
+   "hair": {
+    "style": "bald",
+    "length": 0
+   },
+   "headgear": "topHat",
+   "face": {
+    "glasses": "round",
+    "facial": "mustache",
+    "eyes": "sleepy",
+    "blush": 0.15
+   },
+   "extras": [
+    "umbrella",
+    "tail"
+   ],
+   "motion": {
+    "style": "elegant",
+    "speed": 0.85,
+    "cadence": 1.1,
+    "stride": 0.7,
+    "bounce": 0.35,
+    "lean": -3,
+    "armSwing": 0.35,
+    "sway": 0.85,
+    "tiptoe": 0.2,
+    "float": 0,
+    "signature": "bow"
+   },
+   "motionNote": "Se contonea con pasos cortos y solemnes, pecho fuera y la punta del paraguas marcando el compás, y frena con una reverencia."
+  }
+ ]
+}
