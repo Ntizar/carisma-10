@@ -1,0 +1,674 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "base": "qwen4-35b-v3.json",
+ "segundos": 17,
+ "uso": {
+  "completion_tokens": 4006,
+  "prompt_tokens": 1808,
+  "total_tokens": 5814,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "characters": [
+  {
+   "id": "onda-muda",
+   "name": "Onda Muda",
+   "epithet": "Peritadora de Pausas",
+   "age": "adulta (41 aparentes)",
+   "world": "El Foso de las Campanas Ahogadas, donde se valora cada hueco de conversación antes de que se enfríe",
+   "silhouette": "cono altísimo con tetera y cola arrastrada",
+   "personality": "solemne, tacaña, tierna",
+   "catchphrase": "Eso suena a dinero. ¿A cuánto lo dejamos?",
+   "bio": "Avala los huecos que la gente se queda callada y los guarda en frascos de petróleo para venderlos en temporada alta.",
+   "build": {
+    "height": 2.1,
+    "head": 0.9,
+    "shoulders": 0.8,
+    "chest": 0.85,
+    "waist": 0.8,
+    "hips": 0.9,
+    "belly": 0.1,
+    "arms": 0.85,
+    "legs": 0.9,
+    "headShape": "egg",
+    "legLen": 1.5,
+    "asym": 0.2,
+    "legStyle": "robe"
+   },
+   "colors": {
+    "skin": "#e8d3b9",
+    "hair": "#c9c2b8",
+    "top": "#3b4a5c",
+    "bottom": "#2c3440",
+    "accent": "#8fb3c9",
+    "eye": "#2b3a4a",
+    "shoe": "#1e1e24"
+   },
+   "hair": {
+    "style": "bun",
+    "length": 0.4
+   },
+   "headgear": "teapot",
+   "face": {
+    "glasses": "round",
+    "facial": "none",
+    "eyes": "sleepy",
+    "blush": 0.1,
+    "mouth": "flat"
+   },
+   "extras": [
+    "tail"
+   ],
+   "motion": {
+    "style": "elegant",
+    "speed": 0.7,
+    "cadence": 0.8,
+    "stride": 0.8,
+    "bounce": 0.1,
+    "lean": 4.0,
+    "armSwing": 0.4,
+    "sway": 0.9,
+    "tiptoe": 0.6,
+    "float": 0.3,
+    "signature": "float"
+   },
+   "motionNote": "Se desliza arrastrando la cola y, antes de hablar, hace una reverencia que dura demasiado.",
+   "modelo": "claude-haiku-5-5"
+  },
+  {
+   "id": "panfilo-rueda",
+   "name": "Pánfilo Rueda",
+   "epithet": "Dictaminador de Ronquidos",
+   "age": "adolescente (14, con tres siglos de oficio)",
+   "world": "La Academia Municipal del Ronco, en los Divanes Públicos de Villahampa",
+   "silhouette": "bola con farol de lámpara sobre una rueda",
+   "personality": "agrio, metódico, celoso",
+   "catchphrase": "Treinta decibeles y medio punto menos por cariño.",
+   "bio": "Sobrevive sobre una rueda calificando el reposo ajeno con una libreta que nunca le pide permiso a nadie.",
+   "build": {
+    "height": 1.2,
+    "head": 1.5,
+    "shoulders": 1.1,
+    "chest": 1.3,
+    "waist": 1.4,
+    "hips": 1.2,
+    "belly": 0.8,
+    "arms": 0.9,
+    "legs": 0.8,
+    "headShape": "round",
+    "legLen": 0.8,
+    "asym": 0.1,
+    "legStyle": "wheel"
+   },
+   "colors": {
+    "skin": "#f0c9a0",
+    "hair": "#7a5c3e",
+    "top": "#8c6d4f",
+    "bottom": "#5a4632",
+    "accent": "#f2c14e",
+    "eye": "#3d2b1f",
+    "shoe": "#2d2119"
+   },
+   "hair": {
+    "style": "bald",
+    "length": 0
+   },
+   "headgear": "lampshade",
+   "face": {
+    "glasses": "none",
+    "facial": "full",
+    "eyes": "sleepy",
+    "blush": 0.5,
+    "mouth": "o"
+   },
+   "extras": [],
+   "motion": {
+    "style": "dainty",
+    "speed": 0.6,
+    "cadence": 0.6,
+    "stride": 0.7,
+    "bounce": 0.5,
+    "lean": 6.0,
+    "armSwing": 0.3,
+    "sway": 0.8,
+    "tiptoe": 0,
+    "float": 0,
+    "signature": "groove"
+   },
+   "motionNote": "Rodaja en zigzag, frena con una rueda en el aire y anota sin mirar.",
+   "modelo": "claude-haiku-5-5"
+  },
+  {
+   "id": "nicanor-vidala",
+   "name": "Nicanor Vidala",
+   "epithet": "Empalmador de Horizontes",
+   "age": "adulto (58)",
+   "world": "La Cordillera de los Salones Repetidos, donde se cose el fondo lejano con láminas pulidas",
+   "silhouette": "torre bajo manto triangular con un disco encima",
+   "personality": "obsesivo, sereno, pedante",
+   "catchphrase": "Cuidado: ese pasillo te devuelve mejorado.",
+   "bio": "Cose retazos de lejano para que los pasillos infinitos no se caigan a pedazos a mitad de la semana.",
+   "build": {
+    "height": 1.9,
+    "head": 0.95,
+    "shoulders": 1.2,
+    "chest": 1.1,
+    "waist": 0.9,
+    "hips": 1.0,
+    "belly": 0.2,
+    "arms": 1.2,
+    "legs": 1.1,
+    "headShape": "long",
+    "legLen": 1.1,
+    "asym": 0.4,
+    "legStyle": "dress"
+   },
+   "colors": {
+    "skin": "#d9a77c",
+    "hair": "#2a2a36",
+    "top": "#4a6b5d",
+    "bottom": "#33473f",
+    "accent": "#c8e0d4",
+    "eye": "#1f2d29",
+    "shoe": "#222222"
+   },
+   "hair": {
+    "style": "ponytail",
+    "length": 0.6
+   },
+   "headgear": "headphones",
+   "face": {
+    "glasses": "shades",
+    "facial": "none",
+    "eyes": "sharp",
+    "blush": 0,
+    "mouth": "flat"
+   },
+   "extras": [
+    "cape",
+    "toolbox"
+   ],
+   "motion": {
+    "style": "stoic",
+    "speed": 1.0,
+    "cadence": 1.0,
+    "stride": 1.2,
+    "bounce": 0.2,
+    "lean": -2.0,
+    "armSwing": 1.0,
+    "sway": 0.5,
+    "tiptoe": 0,
+    "float": 0,
+    "signature": "stomp"
+   },
+   "motionNote": "Da zancas larguísimas y exactas, y planta el pie como una regla antes de medir.",
+   "modelo": "claude-haiku-5-5"
+  },
+  {
+   "id": "tabida-ceniza",
+   "name": "Tábida Ceniza",
+   "epithet": "Alisadora de Penumbras",
+   "age": "adulta (36)",
+   "world": "El Sindicato de Sombras, en la azotea del Penumbro, donde se planchan las medias luces",
+   "silhouette": "maciza de hombro único sobre cola de humo",
+   "personality": "estoica, bruta, melancólica",
+   "catchphrase": "Le he dejado el suelo más negro que nunca.",
+   "bio": "Plancha las arrugas de luz que quedan colgando después de cada eclipse para que nadie se resbale con ellas.",
+   "build": {
+    "height": 1.7,
+    "head": 1.0,
+    "shoulders": 1.4,
+    "chest": 1.4,
+    "waist": 1.1,
+    "hips": 1.0,
+    "belly": 0.3,
+    "arms": 1.1,
+    "legs": 0.9,
+    "headShape": "box",
+    "legLen": 0.9,
+    "asym": 0.7,
+    "legStyle": "cloud"
+   },
+   "colors": {
+    "skin": "#9c8a7e",
+    "hair": "#4b4b52",
+    "top": "#1f1f26",
+    "bottom": "#2e2e36",
+    "accent": "#b0a7c4",
+    "eye": "#c0b6d6",
+    "shoe": "#101014"
+   },
+   "hair": {
+    "style": "mohawk",
+    "length": 0.3
+   },
+   "headgear": "topHat",
+   "face": {
+    "glasses": "visor",
+    "facial": "goatee",
+    "eyes": "visor",
+    "blush": 0,
+    "mouth": "flat"
+   },
+   "extras": [
+    "umbrella",
+    "scarf"
+   ],
+   "motion": {
+    "style": "heavy",
+    "speed": 0.8,
+    "cadence": 0.9,
+    "stride": 0.9,
+    "bounce": 0.2,
+    "lean": 3.0,
+    "armSwing": 0.6,
+    "sway": 1.2,
+    "tiptoe": 0.4,
+    "float": 0.5,
+    "signature": "float"
+   },
+   "motionNote": "Arrastra el pie derecho como una fregona y barre el aire con el hombro alto.",
+   "modelo": "claude-haiku-5-5"
+  },
+  {
+   "id": "kili-vatios",
+   "name": "Kili Vatios",
+   "epithet": "Contable de Truenos Menores",
+   "age": "niño (9)",
+   "world": "La Cámara de Tormentas de Barrio Alto, donde se liquidan los estruendos de segunda mano",
+   "silhouette": "pelota sobre un nubejo con dos cables",
+   "personality": "minucioso, eufórico, tramposo",
+   "catchphrase": "Un estruendo, dos céntimos... y en rojo, por cierto.",
+   "bio": "Lleva la contabilidad de cada trueno pequeño del vecindario y cobra en polvo de metal.",
+   "build": {
+    "height": 1.5,
+    "head": 1.3,
+    "shoulders": 0.9,
+    "chest": 0.9,
+    "waist": 0.9,
+    "hips": 0.9,
+    "belly": 0.4,
+    "arms": 0.8,
+    "legs": 0.8,
+    "headShape": "round",
+    "legLen": 0.8,
+    "asym": 0.3,
+    "legStyle": "cloud"
+   },
+   "colors": {
+    "skin": "#f5d6b8",
+    "hair": "#e8e04a",
+    "top": "#ffd23f",
+    "bottom": "#3d3d4a",
+    "accent": "#5ac8fa",
+    "eye": "#23213a",
+    "shoe": "#4a4a58"
+   },
+   "hair": {
+    "style": "spiky",
+    "length": 0.5
+   },
+   "headgear": "antenna",
+   "face": {
+    "glasses": "round",
+    "facial": "none",
+    "eyes": "big",
+    "blush": 0.3,
+    "mouth": "grin"
+   },
+   "extras": [
+    "lantern",
+    "floatOrbs"
+   ],
+   "motion": {
+    "style": "hyper",
+    "speed": 1.2,
+    "cadence": 1.3,
+    "stride": 0.9,
+    "bounce": 0.9,
+    "lean": -3.0,
+    "armSwing": 1.2,
+    "sway": 0.6,
+    "tiptoe": 0,
+    "float": 0.7,
+    "signature": "jump"
+   },
+   "motionNote": "Flota en saltitos de rana y da vueltas en el aire cuando una suma no cuadra.",
+   "modelo": "claude-haiku-5-5"
+  },
+  {
+   "id": "yela-garganta",
+   "name": "Yela Garganta",
+   "epithet": "Subastadora de Bostezos",
+   "age": "adulta (29)",
+   "world": "La Lonja de Mediodía, un mercado cerrado justo cuando todo el mundo cierra los ojos",
+   "silhouette": "bola con megáfono y un brazo descomunal",
+   "personality": "estridente, generosa, caótica",
+   "catchphrase": "¡En mejora, señores, con contagio incluido!",
+   "bio": "Vende bostezos por lotes con certificado de contagio y ya ha arruinado cuatro asambleas enteras.",
+   "build": {
+    "height": 1.4,
+    "head": 1.2,
+    "shoulders": 1.0,
+    "chest": 1.0,
+    "waist": 1.0,
+    "hips": 1.1,
+    "belly": 0.6,
+    "arms": 1.45,
+    "legs": 0.8,
+    "headShape": "wide",
+    "legLen": 0.9,
+    "asym": 0.9,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#e0b48f",
+    "hair": "#a0522d",
+    "top": "#c0392b",
+    "bottom": "#5d1f1a",
+    "accent": "#f39c12",
+    "eye": "#3b2418",
+    "shoe": "#2a1510"
+   },
+   "hair": {
+    "style": "afro",
+    "length": 0.7
+   },
+   "headgear": "beret",
+   "face": {
+    "glasses": "none",
+    "facial": "mustache",
+    "eyes": "sleepy",
+    "blush": 0.4,
+    "mouth": "o"
+   },
+   "extras": [
+    "sign",
+    "medal"
+   ],
+   "motion": {
+    "style": "groovy",
+    "speed": 0.9,
+    "cadence": 0.8,
+    "stride": 1.0,
+    "bounce": 0.6,
+    "lean": 5.0,
+    "armSwing": 1.4,
+    "sway": 0.7,
+    "tiptoe": 0,
+    "float": 0,
+    "signature": "wave"
+   },
+   "motionNote": "Camina en zigzag marcando compás y, cada tres pasos, se gira entera de golpe.",
+   "modelo": "claude-haiku-5-5"
+  },
+  {
+   "id": "mostacho-rancio",
+   "name": "Mostacho Rancio",
+   "epithet": "Cartógrafo de Olores",
+   "age": "anciano (74)",
+   "world": "La Ciudad de los Vientos Torcidos, donde cada calle huele a otra cosa según la hora",
+   "silhouette": "pera de nariz enorme sobre dos palillos",
+   "personality": "curioso, mentiroso, delicado",
+   "catchphrase": "Aquí huele a martes y a traición, a la izquierda.",
+   "bio": "Dibuja mapas comestibles de corrientes que apestan y los vende a gente que ya no recuerda su barrio.",
+   "build": {
+    "height": 1.6,
+    "head": 1.4,
+    "shoulders": 0.8,
+    "chest": 0.9,
+    "waist": 0.8,
+    "hips": 1.0,
+    "belly": 0.7,
+    "arms": 0.9,
+    "legs": 0.9,
+    "headShape": "pear",
+    "legLen": 1.0,
+    "asym": 0.6,
+    "legStyle": "tail"
+   },
+   "colors": {
+    "skin": "#c99a6b",
+    "hair": "#5c3b1e",
+    "top": "#6b8e23",
+    "bottom": "#4a5e1a",
+    "accent": "#d4a017",
+    "eye": "#2f3b1c",
+    "shoe": "#3a2a14"
+   },
+   "hair": {
+    "style": "curly",
+    "length": 0.4
+   },
+   "headgear": "witchHat",
+   "face": {
+    "glasses": "none",
+    "facial": "mustache",
+    "eyes": "sharp",
+    "blush": 0.2,
+    "mouth": "wavy"
+   },
+   "extras": [
+    "kite",
+    "backpack"
+   ],
+   "motion": {
+    "style": "sneaky",
+    "speed": 0.8,
+    "cadence": 0.9,
+    "stride": 0.9,
+    "bounce": 0.3,
+    "lean": 7.0,
+    "armSwing": 0.7,
+    "sway": 1.1,
+    "tiptoe": 0.2,
+    "float": 0.2,
+    "signature": "spin"
+   },
+   "motionNote": "Avanza de puntillas olfateando el suelo y se congela cuando pilla una corriente.",
+   "modelo": "claude-haiku-5-5"
+  },
+  {
+   "id": "nadia-nadie",
+   "name": "Nadia Nadié",
+   "epithet": "Repartidora de Olvidos",
+   "age": "adoptecente (17)",
+   "world": "El Correo de los Buzones Grises, un servicio que solo entrega lo que ya nadie reclama",
+   "silhouette": "bolsa de papel flotando sin pies",
+   "personality": "taciturna, amable, difusa",
+   "catchphrase": "Firme aquí... en la cabeza no hace falta.",
+   "bio": "Reparte paquetes que contienen cosas que preferirías no recordar y nunca devuelve nadie nada.",
+   "build": {
+    "height": 1.3,
+    "head": 1.1,
+    "shoulders": 0.9,
+    "chest": 0.8,
+    "waist": 0.8,
+    "hips": 0.9,
+    "belly": 0,
+    "arms": 0.8,
+    "legs": 0.8,
+    "headShape": "egg",
+    "legLen": 0.8,
+    "asym": 0.5,
+    "legStyle": "ghost"
+   },
+   "colors": {
+    "skin": "#ddd3c8",
+    "hair": "#8a8f99",
+    "top": "#9aa3ad",
+    "bottom": "#7c848e",
+    "accent": "#c8b89a",
+    "eye": "#5a6470",
+    "shoe": "#8a8f99"
+   },
+   "hair": {
+    "style": "bob",
+    "length": 0.5
+   },
+   "headgear": "paperBag",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "sleepy",
+    "blush": 0,
+    "mouth": "flat"
+   },
+   "extras": [
+    "balloon",
+    "flag"
+   ],
+   "motion": {
+    "style": "dreamy",
+    "speed": 0.7,
+    "cadence": 0.7,
+    "stride": 0.6,
+    "bounce": 0.2,
+    "lean": 2.0,
+    "armSwing": 0.5,
+    "sway": 1.3,
+    "tiptoe": 0,
+    "float": 1,
+    "signature": "float"
+   },
+   "motionNote": "Flota a dos dedos del suelo y entrega los paquetes sin mirar adentro.",
+   "modelo": "claude-haiku-5-5"
+  },
+  {
+   "id": "meliton-gorgori",
+   "name": "Melitón Gorgorí",
+   "epithet": "Destilador de Risas",
+   "age": "anciano (83)",
+   "world": "Los Alambiques del Valle Agrio, donde se cuece la alegría tostada a fuego lento",
+   "silhouette": "bola baja con cubo y manto ancho",
+   "personality": "alborotado, cariñoso, imprudente",
+   "catchphrase": "Tres gotas y se le acaba la cara seria.",
+   "bio": "Destila carcajadas en cubos de cobre y las reparte en gotitas a cambio de secretos medianos.",
+   "build": {
+    "height": 1.0,
+    "head": 1.3,
+    "shoulders": 1.2,
+    "chest": 1.3,
+    "waist": 1.3,
+    "hips": 1.3,
+    "belly": 0.9,
+    "arms": 1.0,
+    "legs": 1.1,
+    "headShape": "round",
+    "legLen": 0.85,
+    "asym": 0.2,
+    "legStyle": "robe"
+   },
+   "colors": {
+    "skin": "#f2b880",
+    "hair": "#d35400",
+    "top": "#e67e22",
+    "bottom": "#a04000",
+    "accent": "#f9e79f",
+    "eye": "#4a2c0f",
+    "shoe": "#5d3a1a"
+   },
+   "hair": {
+    "style": "bun",
+    "length": 0.3
+   },
+   "headgear": "chefHat",
+   "face": {
+    "glasses": "none",
+    "facial": "full",
+    "eyes": "happy",
+    "blush": 0.8,
+    "mouth": "grin"
+   },
+   "extras": [
+    "scarf",
+    "lantern"
+   ],
+   "motion": {
+    "style": "bouncy",
+    "speed": 0.8,
+    "cadence": 0.9,
+    "stride": 0.8,
+    "bounce": 0.8,
+    "lean": -1.0,
+    "armSwing": 0.8,
+    "sway": 0.5,
+    "tiptoe": 0,
+    "float": 0,
+    "signature": "groove"
+   },
+   "motionNote": "Rebota como un saquito de patatas y tropieza con su propia barriga.",
+   "modelo": "claude-haiku-5-5"
+  },
+  {
+   "id": "mencia-chapa",
+   "name": "Mencia Chapa",
+   "epithet": "Cerrajera de Puertas Inventadas",
+   "age": "adulta (45)",
+   "world": "El Callejón de lo que No Se Menciona, donde hay cuatrocientas entradas a sitios que nunca existieron",
+   "silhouette": "losa ancha de hombros con cuernos y caja",
+   "personality": "seca, leal, implacable",
+   "catchphrase": "No existe, pero aguántale: por dentro es una casa entera.",
+   "bio": "Abre lo que nadie ha cerrado y cierra lo que nadie habría querido encontrar.",
+   "build": {
+    "height": 1.8,
+    "head": 1.2,
+    "shoulders": 1.5,
+    "chest": 1.4,
+    "waist": 1.2,
+    "hips": 1.1,
+    "belly": 0.2,
+    "arms": 1.3,
+    "legs": 1.0,
+    "headShape": "box",
+    "legLen": 1.0,
+    "asym": 0.8,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#b08968",
+    "hair": "#3a2e2a",
+    "top": "#7d3c98",
+    "bottom": "#4a235a",
+    "accent": "#c0c0c0",
+    "eye": "#e74c3c",
+    "shoe": "#1a1a1a"
+   },
+   "hair": {
+    "style": "hood",
+    "length": 0.6
+   },
+   "headgear": "horns",
+   "face": {
+    "glasses": "visor",
+    "facial": "none",
+    "eyes": "cyclops",
+    "blush": 0,
+    "mouth": "smile"
+   },
+   "extras": [
+    "toolbox",
+    "sword"
+   ],
+   "motion": {
+    "style": "heavy",
+    "speed": 1.1,
+    "cadence": 1.1,
+    "stride": 1.3,
+    "bounce": 0.3,
+    "lean": 4.0,
+    "armSwing": 1.1,
+    "sway": 0.4,
+    "tiptoe": 0,
+    "float": 0,
+    "signature": "flex"
+   },
+   "motionNote": "Pisa plano como una losa y golpea el suelo con el pie libre antes de meter la llave.",
+   "modelo": "claude-haiku-5-5"
+  }
+ ]
+}

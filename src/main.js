@@ -1,8 +1,8 @@
 // Escena, cámara, UI y bucle. Los personajes vienen de specs.js (qwen4) y se construyen en build.js.
 import * as THREE from '../vendor/three.module.js';
 import { CHARACTERS } from './specs.js';
-import { buildCharacter } from './build.js?v=5';
-import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js?v=5';
+import { buildCharacter } from './build.js?v=6';
+import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js?v=6';
 
 const Q = new URLSearchParams(location.search);
 
@@ -27,6 +27,21 @@ if (Q.get('specs')) {
       }
     }
   } catch (e) { console.warn('no se pudo cargar', Q.get('specs'), e); }
+}
+// Modo comparativa: ?cmp=<id> → el MISMO personaje con cada modelo, en fila para verlos juntos.
+let CMP = null;
+if (Q.get('cmp')) {
+  try {
+    const j = await (await fetch('fichas/cmp/cmp.json', { cache: 'no-store' })).json();
+    const id = Q.get('cmp') === '1' ? j.orden[0] : Q.get('cmp');
+    const P = j.porPersonaje[id] || j.porPersonaje[j.orden[0]];
+    CMP = { id: P.id || id, orden: j.orden, nombres: j.nombres || {}, actual: P };
+    document.body.classList.add('cmpmode');
+    SPECS = P.variants.map((v) => ({ ...v, name: v.modelo }));
+    const h1 = document.querySelector('h1'), lead = document.querySelector('h1 + p');
+    if (h1) h1.textContent = P.name;
+    if (lead) lead.textContent = `El mismo personaje («${P.epithet || P.name}») construido por ${SPECS.length} modelos con el mismo menú de parámetros: cada uno eligió cuerpo, paleta y accesorio. Toca un modelo para ver su ficha.`;
+  } catch (e) { console.warn('no se pudo cargar la comparativa', e); }
 }
 const stage = document.getElementById('stage');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -109,14 +124,22 @@ const cast = SPECS.map((spec, i) => {
   };
 });
 
-// reparto en arco para la vista conjunta
+// reparto en arco; si hay más de diez (comparativa de modelos) se reparten en filas
+const COLS = 10;
+let allZ = 0, allPitch = 0.07, allSP = 1.36;
 function placeAll() {
-  const n = cast.length;
+  const n = cast.length, rows = Math.ceil(n / COLS), big = n > COLS;
+  allSP = big ? 1.1 : 1.36;
   cast.forEach((c, i) => {
-    const x = (i - (n - 1) / 2) * 1.36;
-    c.home.set(x, 0, -0.012 * x * x + 0.02 * Math.abs(x));
+    const r = Math.floor(i / COLS), k = i % COLS;
+    const rowN = Math.min(COLS, n - r * COLS);
+    const stag = big && (r % 2) ? allSP * 0.5 : 0;   // filas impares desplazadas media celda
+    const x = (k - (rowN - 1) / 2) * allSP + stag;
+    c.home.set(x, 0, big ? -r * 2.7 : -0.012 * x * x + 0.02 * Math.abs(x));
     c.visible = true;
   });
+  allZ = big ? -((rows - 1) * 2.7) / 2 : 0;
+  allPitch = big ? 0.44 : 0.07;                       // más picado para que no se tapen las filas
 }
 placeAll();
 
@@ -137,14 +160,16 @@ function snapCam() {
 }
 
 function frameAll() {
-  const width = 1.36 * cast.length;
+  const n = cast.length, cols = Math.min(n, COLS), rows = Math.ceil(n / COLS);
+  const width = allSP * (cols + (rows > 1 ? 0.5 : 0));
+  const depth = 2.7 * (rows - 1) + 1.4;
   const fov = cam.fov * Math.PI / 180;
   const aspect = cam.aspect;
-  const dV = (width * 0.52) / (Math.tan(fov / 2) * aspect);
-  const dH = 2.6;
-  camState.wantDist = Math.max(dV, dH) * 1.02;
+  const dV = (width * 0.5) / (Math.tan(fov / 2) * aspect);
+  const dH = Math.max(2.6, depth * 0.85) / Math.tan(fov / 2);
+  camState.wantDist = Math.max(dV, dH) * 1.04;
   camState.wantYaw = 0;
-  camState.wantTarget.set(0, 0.92, 0);
+  camState.wantTarget.set(0, 0.92, allZ);
 }
 function frameFocus(i) {
   const c = cast[i];
@@ -173,6 +198,17 @@ const titleEl = document.getElementById('titlebar');
 const MODES = [['idle', 'Parado'], ['walk', 'Andar'], ['run', 'Correr'], ['signature', 'Su firma']];
 
 function buildUI() {
+  if (CMP) {
+    const bar = document.getElementById('cmpbar');
+    bar.hidden = false;
+    CMP.orden.forEach((id) => {
+      const a = document.createElement('a');
+      a.className = 'chip cmpchar' + (id === CMP.id ? ' on' : '');
+      a.href = '?cmp=' + encodeURIComponent(id);
+      a.textContent = CMP.nombres[id] || id;
+      bar.appendChild(a);
+    });
+  }
   chipsEl.innerHTML = '';
   cast.forEach((c, i) => {
     const b = document.createElement('button');
@@ -331,7 +367,7 @@ function step(dt) {
   }
 
   // cámara suave
-  if (state.view === 'all') { camState.wantTarget.set(0, 0.92, 0); }
+  if (state.view === 'all') { camState.wantTarget.set(0, 0.92, allZ); }
   const dtLerp = 1 - Math.exp(-dt * 4.5);
   camState.target.lerp(camState.wantTarget, dtLerp);
   camState.dist += (camState.wantDist - camState.dist) * dtLerp;
@@ -340,7 +376,7 @@ function step(dt) {
     camState.yaw += (camState.wantYaw + Math.sin(state.time * 0.22) * 0.28 * (state.view === 'focus' ? 1 : 0) - camState.yaw) * dt * 0.0 + drift * dt * (state.view === 'focus' ? 1 : 0.2);
     camState.wantYaw += 0;
   }
-  camState.pitch += (0.07 - camState.pitch) * dt * 0.6 * (user.dragging ? 0 : 1);
+  camState.pitch += ((state.view === 'all' ? allPitch : 0.07) - camState.pitch) * dt * 0.6 * (user.dragging ? 0 : 1);
   const yaw = camState.yaw;
   const pitch = camState.pitch;
   const d = camState.dist;

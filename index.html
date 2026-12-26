@@ -25,6 +25,7 @@
   #titlebar h1{font-size:clamp(30px,4.6vw,46px);line-height:.95;margin:6px 0 8px;letter-spacing:-.03em;font-weight:800}
   #titlebar p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
   body.focus #titlebar{opacity:0}
+  body.cmpmode #cmpLink{display:none}
 
   #card{
     position:fixed;right:20px;top:20px;width:372px;max-height:calc(100% - 150px);overflow:auto;
@@ -64,7 +65,11 @@
   .mode:hover{background:rgba(29,26,23,.06)}
   .mode.on{background:var(--ink);color:#fff}
   .mode.back{color:var(--ink-2)}
-  #chips{max-width:100%;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #chips,#cmpbar{max-width:100%;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #cmpbar{display:flex;gap:6px;pointer-events:auto}
+  #cmpbar[hidden]{display:none}
+  .cmpchar{text-decoration:none}
+  #cmpbar .chip.on,.cmpchar.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none}
   #chips::-webkit-scrollbar{display:none}
   .chip{
     flex:0 0 auto;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,253,248,.86);
@@ -102,15 +107,17 @@
   <div class="k">Hecho con código · cero modelos importados</div>
   <h1>Los Diez</h1>
   <p>Diez personajes 3D diseñados por <b>qwen4-max</b> y construidos con el método de <b>anime-pilot</b>: esqueleto propio, cel-shading con tinta, forma de andar medida y muelles en pelo, capas y colas. Arrastra para girar · toca un nombre para conocerlo.</p>
+  <p id="cmpLink" style="margin-top:9px"><a href="?cmp=1" style="pointer-events:auto;color:#1d1a17;font-weight:700;font-size:13px">Ver el mismo personaje con todos los modelos →</a></p>
 </div>
 
 <aside id="card"></aside>
 
 <div id="hud">
+  <div id="cmpbar" hidden></div>
   <div id="modes"></div>
   <div id="chips"></div>
 </div>
 
-<script type="module" src="./src/main.js?v=5"></script>
+<script type="module" src="./src/main.js?v=6"></script>
 </body>
 </html>

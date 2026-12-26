@@ -3,8 +3,8 @@
 // procedurales, esqueleto rígido jerárquico, cel-shading con contorno de tinta.
 import * as THREE from '../vendor/three.module.js';
 
-import { toon, ink, setInkWidth, loft, tube, skinPart, makeSkeleton, smooth } from './engine2.js?v=5';
-import { makeFace } from './face2.js?v=5';
+import { toon, ink, setInkWidth, loft, tube, skinPart, makeSkeleton, smooth } from './engine2.js?v=6';
+import { makeFace } from './face2.js?v=6';
 
 const SPH = new THREE.SphereGeometry(1, 22, 16);
 const HEMI = new THREE.SphereGeometry(1, 22, 10, 0, Math.PI * 2, 0, Math.PI * 0.5);
