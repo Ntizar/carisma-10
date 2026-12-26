@@ -1,0 +1,616 @@
+{
+ "modelo": "deepseek-v4-flash",
+ "generado": "2026-12-26T21:55:41Z",
+ "characters": [
+  {
+   "id": "tila-nimbosa",
+   "name": "Tila Nimbosa",
+   "epithet": "Afinadora de nubes",
+   "age": "9 años",
+   "world": "Cumulolandia, donde las nubes se desafinan cada martes",
+   "silhouette": "bolita con megáfono y cometa",
+   "personality": "mandona, soñadora, desafinada",
+   "catchphrase": "¡Silencio, que se me escapan del tono!",
+   "bio": "Dirige un coro de nubes con un megáfono que pesa más que ella y una cometa que le sirve de batuta.",
+   "build": {
+    "height": 0.98,
+    "head": 1.62,
+    "shoulders": 0.8,
+    "chest": 0.9,
+    "waist": 0.95,
+    "hips": 1.0,
+    "belly": 0.2,
+    "arms": 0.8,
+    "legs": 0.8,
+    "legStyle": "hover"
+   },
+   "colors": {
+    "skin": "#f2c9a0",
+    "hair": "#0f5c63",
+    "top": "#1fb7c9",
+    "bottom": "#177f8f",
+    "accent": "#f2ff3a",
+    "eye": "#102a2e",
+    "shoe": "#0b3b42"
+   },
+   "hair": {
+    "style": "curly",
+    "length": 0.5
+   },
+   "headgear": "megaphone",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "big",
+    "blush": 0.6
+   },
+   "extras": [
+    "kite",
+    "floatOrbs"
+   ],
+   "motion": {
+    "style": "dreamy",
+    "speed": 0.8,
+    "cadence": 1.2,
+    "stride": 0.7,
+    "bounce": 0.3,
+    "lean": -2,
+    "armSwing": 0.2,
+    "sway": 0.5,
+    "tiptoe": 0.4,
+    "float": 0.75,
+    "signature": "float"
+   },
+   "motionNote": "Avanza como si nadara sentada en el aire, dando una patada de rana cada vez que sopla el megáfono."
+  },
+  {
+   "id": "bonifacio-plegario",
+   "name": "Bonifacio Plegario",
+   "epithet": "Notario de sueños",
+   "age": "67 años",
+   "world": "Archivo de los Sueños No Reclamados",
+   "silhouette": "poste delgado con pantalla de lámpara y maletín",
+   "personality": "quisquilloso, solemne, somnoliento",
+   "catchphrase": "Firme aquí abajo, en la casilla de 'ya veremos'.",
+   "bio": "Sella pesadillas en fárragos de tres metros y archiva los sueños ajenos en carpetas que nunca encuentra.",
+   "build": {
+    "height": 2.15,
+    "head": 0.9,
+    "shoulders": 0.95,
+    "chest": 0.85,
+    "waist": 0.8,
+    "hips": 0.85,
+    "belly": 0.1,
+    "arms": 0.85,
+    "legs": 1.0,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#d9b08c",
+    "hair": "#e8e1d0",
+    "top": "#6a2a7a",
+    "bottom": "#4b1e5c",
+    "accent": "#b6ff2e",
+    "eye": "#2a1430",
+    "shoe": "#24102b"
+   },
+   "hair": {
+    "style": "bald",
+    "length": 0.0
+   },
+   "headgear": "lampshade",
+   "face": {
+    "glasses": "round",
+    "facial": "mustache",
+    "eyes": "sleepy",
+    "blush": 0.1
+   },
+   "extras": [
+    "toolbox",
+    "floatOrbs"
+   ],
+   "motion": {
+    "style": "elegant",
+    "speed": 0.9,
+    "cadence": 0.8,
+    "stride": 1.2,
+    "bounce": 0.1,
+    "lean": 2,
+    "armSwing": 0.3,
+    "sway": 0.8,
+    "tiptoe": 0.2,
+    "float": 0.0,
+    "signature": "bow"
+   },
+   "motionNote": "Camina con zancadas larguísimas y el tronco muy tieso, como si cada paso cerrara un expediente."
+  },
+  {
+   "id": "ceferino-ocaso",
+   "name": "Ceferino Ocaso",
+   "epithet": "Barrendero de eclipses",
+   "age": "58 años",
+   "world": "Callejón donde los astros se ponen en fila",
+   "silhouette": "bola baja con cubo invertido y farol",
+   "personality": "gruñón, metódico, despistado",
+   "catchphrase": "¿Quién ha dejado esta sombra tirada en mitad de la calle?",
+   "bio": "Barre eclipses con un farol de carbón y un cubo que nunca se llena, porque la sombra siempre se le escapa por los pies.",
+   "build": {
+    "height": 1.0,
+    "head": 1.65,
+    "shoulders": 1.1,
+    "chest": 1.1,
+    "waist": 1.1,
+    "hips": 1.05,
+    "belly": 0.6,
+    "arms": 0.95,
+    "legs": 0.85,
+    "legStyle": "robe"
+   },
+   "colors": {
+    "skin": "#c98f63",
+    "hair": "#4a2f1e",
+    "top": "#146b4a",
+    "bottom": "#0d4a34",
+    "accent": "#ff7a1a",
+    "eye": "#f2e6b0",
+    "shoe": "#3b2a1a"
+   },
+   "hair": {
+    "style": "bald",
+    "length": 0.0
+   },
+   "headgear": "bucket",
+   "face": {
+    "glasses": "none",
+    "facial": "mustache",
+    "eyes": "sleepy",
+    "blush": 0.2
+   },
+   "extras": [
+    "lantern",
+    "balloon"
+   ],
+   "motion": {
+    "style": "heavy",
+    "speed": 0.7,
+    "cadence": 1.0,
+    "stride": 0.9,
+    "bounce": 0.2,
+    "lean": 6,
+    "armSwing": 0.4,
+    "sway": 0.9,
+    "tiptoe": 0.0,
+    "float": 0.0,
+    "signature": "stomp"
+   },
+   "motionNote": "Arrastra los pies como si barriera el suelo con los talones y da un pisotón seco cada tres pasos."
+  },
+  {
+   "id": "rita-segundero",
+   "name": "Rita Segundero",
+   "epithet": "Cobradora de tiempo",
+   "age": "12 años",
+   "world": "Mercadillo de los minutos perdidos",
+   "silhouette": "seta baja con gorra y mochila enorme",
+   "personality": "impaciente, mandona, diminuta",
+   "catchphrase": "¡Son diez segundos de nada, págalos ya!",
+   "bio": "Persigue a la gente con una mochila llena de minutos caducados y una gorra de cobradora que le queda tres tallas grande.",
+   "build": {
+    "height": 0.96,
+    "head": 1.55,
+    "shoulders": 0.85,
+    "chest": 0.9,
+    "waist": 0.85,
+    "hips": 0.9,
+    "belly": 0.2,
+    "arms": 0.8,
+    "legs": 0.8,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#f0b58a",
+    "hair": "#2b1a1a",
+    "top": "#c21f3a",
+    "bottom": "#8f1629",
+    "accent": "#28e0ff",
+    "eye": "#1a0d0d",
+    "shoe": "#5a0e1a"
+   },
+   "hair": {
+    "style": "spiky",
+    "length": 0.2
+   },
+   "headgear": "cap",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "sharp",
+    "blush": 0.3
+   },
+   "extras": [
+    "backpack",
+    "lantern"
+   ],
+   "motion": {
+    "style": "hyper",
+    "speed": 1.5,
+    "cadence": 1.6,
+    "stride": 0.7,
+    "bounce": 1.2,
+    "lean": 8,
+    "armSwing": 1.2,
+    "sway": 0.3,
+    "tiptoe": 0.8,
+    "float": 0.0,
+    "signature": "jump"
+   },
+   "motionNote": "Corre a saltitos de rana, con rebote exagerado, y frena en seco dando un brinco cada vez que cobra un minuto."
+  },
+  {
+   "id": "bruno-caldera",
+   "name": "Bruno Caldera",
+   "epithet": "Fontanero de volcanes",
+   "age": "44 años",
+   "world": "Red de tuberías de magma de Monte Chispa",
+   "silhouette": "montaña con tetera y brazo de globo",
+   "personality": "bonachón, ruidoso, torpísimo",
+   "catchphrase": "¡Si burbujea, es que hay fuga!",
+   "bio": "Destapa cráteres con una llave inglesa del tamaño de una farola y toma el té en una tetera que le sirve de casco.",
+   "build": {
+    "height": 2.05,
+    "head": 1.0,
+    "shoulders": 1.5,
+    "chest": 1.4,
+    "waist": 1.1,
+    "hips": 1.2,
+    "belly": 0.75,
+    "arms": 1.4,
+    "legs": 1.2,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#a85b3c",
+    "hair": "#1f1a17",
+    "top": "#b84a1a",
+    "bottom": "#7a2f12",
+    "accent": "#ff2bd6",
+    "eye": "#2b1208",
+    "shoe": "#3d1a0c"
+   },
+   "hair": {
+    "style": "mohawk",
+    "length": 0.6
+   },
+   "headgear": "teapot",
+   "face": {
+    "glasses": "none",
+    "facial": "mustache",
+    "eyes": "happy",
+    "blush": 0.4
+   },
+   "extras": [
+    "toolbox",
+    "balloon"
+   ],
+   "motion": {
+    "style": "heavy",
+    "speed": 0.65,
+    "cadence": 0.8,
+    "stride": 1.1,
+    "bounce": 0.4,
+    "lean": 10,
+    "armSwing": 0.6,
+    "sway": 1.3,
+    "tiptoe": 0.0,
+    "float": 0.0,
+    "signature": "flex"
+   },
+   "motionNote": "Avanza como un gorila con las piernas arqueadas, se balancea de lado a lado y frena con el talón."
+  },
+  {
+   "id": "anselmo-bostezo",
+   "name": "Anselmo Bostezo",
+   "epithet": "Crítico de siestas",
+   "age": "39 años",
+   "world": "Tribuna de las Almohadas Flotantes",
+   "silhouette": "espantapájaros lánguido con boina y cartel",
+   "personality": "melancólico, exigente, dormilón",
+   "catchphrase": "Le falta un punto de ronroneo y dos de caída de párpado.",
+   "bio": "Puntúa las siestas ajenas con una libreta de almohada y solo concede cinco estrellas a las que roncan en tres tonos.",
+   "build": {
+    "height": 1.9,
+    "head": 1.1,
+    "shoulders": 0.95,
+    "chest": 0.85,
+    "waist": 0.85,
+    "hips": 0.9,
+    "belly": 0.1,
+    "arms": 0.85,
+    "legs": 0.95,
+    "legStyle": "robe"
+   },
+   "colors": {
+    "skin": "#e6b98f",
+    "hair": "#2c2f4a",
+    "top": "#1b2a6b",
+    "bottom": "#111a45",
+    "accent": "#f2ff3a",
+    "eye": "#0b1024",
+    "shoe": "#0a0f22"
+   },
+   "hair": {
+    "style": "long",
+    "length": 0.8
+   },
+   "headgear": "beret",
+   "face": {
+    "glasses": "round",
+    "facial": "goatee",
+    "eyes": "sleepy",
+    "blush": 0.1
+   },
+   "extras": [
+    "sign",
+    "floatOrbs"
+   ],
+   "motion": {
+    "style": "dreamy",
+    "speed": 0.6,
+    "cadence": 0.7,
+    "stride": 1.0,
+    "bounce": 0.1,
+    "lean": -4,
+    "armSwing": 0.1,
+    "sway": 1.0,
+    "tiptoe": 0.3,
+    "float": 0.0,
+    "signature": "bow"
+   },
+   "motionNote": "Se desplaza como si caminara dormido, dando pasos lentos y en zigzag, y cabecea cada vez que aprueba una siesta."
+  },
+  {
+   "id": "micaela-reflejo",
+   "name": "Micaela Reflejo",
+   "epithet": "Arquitecta de espejos",
+   "age": "16 años",
+   "world": "Ciudad doble donde las paredes miran de vuelta",
+   "silhouette": "bolsa de papel con vestido campana y orbes",
+   "personality": "curiosa, quisquillosa, juguetona",
+   "catchphrase": "¿Por qué esa pared me está guiñando el ojo?",
+   "bio": "Diseña pasillos que se reflejan unos a otros y lleva una bolsa de papel en la cabeza para no distraerse con su propio genio.",
+   "build": {
+    "height": 1.04,
+    "head": 1.7,
+    "shoulders": 0.8,
+    "chest": 0.85,
+    "waist": 0.9,
+    "hips": 1.0,
+    "belly": 0.2,
+    "arms": 0.8,
+    "legs": 0.9,
+    "legStyle": "dress"
+   },
+   "colors": {
+    "skin": "#d9a6c4",
+    "hair": "#3a1c4f",
+    "top": "#b58cff",
+    "bottom": "#8e5fd6",
+    "accent": "#b6ff2e",
+    "eye": "#2a1440",
+    "shoe": "#4a2b75"
+   },
+   "hair": {
+    "style": "bob",
+    "length": 0.4
+   },
+   "headgear": "paperBag",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "big",
+    "blush": 0.5
+   },
+   "extras": [
+    "floatOrbs",
+    "medal"
+   ],
+   "motion": {
+    "style": "dainty",
+    "speed": 1.0,
+    "cadence": 1.5,
+    "stride": 0.6,
+    "bounce": 0.8,
+    "lean": 0,
+    "armSwing": 0.9,
+    "sway": 0.4,
+    "tiptoe": 0.9,
+    "float": 0.0,
+    "signature": "spin"
+   },
+   "motionNote": "Camina de puntillas a pasitos cortos y se gira entera sobre sí misma cada vez que encuentra un reflejo."
+  },
+  {
+   "id": "zulma-eco",
+   "name": "Zulma Eco",
+   "epithet": "Cazadora de ecos",
+   "age": "31 años",
+   "world": "Cañón de los Sonidos que Vuelven Tarde",
+   "silhouette": "trapecio flotante con gorro y farol",
+   "personality": "sigilosa, sarcástica, obsesiva",
+   "catchphrase": "Ese sonido era mío: lo oí primero yo.",
+   "bio": "Atrapa ecos extraviados en un farol de mecha azul y los devuelve a su dueño antes de que caduquen.",
+   "build": {
+    "height": 2.02,
+    "head": 0.88,
+    "shoulders": 1.15,
+    "chest": 0.9,
+    "waist": 0.8,
+    "hips": 0.9,
+    "belly": 0.05,
+    "arms": 1.2,
+    "legs": 0.85,
+    "legStyle": "ghost"
+   },
+   "colors": {
+    "skin": "#a89b94",
+    "hair": "#d9d4cc",
+    "top": "#22242b",
+    "bottom": "#15161b",
+    "accent": "#ff7a1a",
+    "eye": "#f2f2f2",
+    "shoe": "#0b0b0d"
+   },
+   "hair": {
+    "style": "long",
+    "length": 0.9
+   },
+   "headgear": "beanie",
+   "face": {
+    "glasses": "none",
+    "facial": "none",
+    "eyes": "sharp",
+    "blush": 0.0
+   },
+   "extras": [
+    "lantern",
+    "flag"
+   ],
+   "motion": {
+    "style": "sneaky",
+    "speed": 1.2,
+    "cadence": 1.4,
+    "stride": 1.3,
+    "bounce": 0.2,
+    "lean": 5,
+    "armSwing": 0.5,
+    "sway": 0.9,
+    "tiptoe": 0.7,
+    "float": 0.9,
+    "signature": "float"
+   },
+   "motionNote": "Se desliza de lado sin tocar el suelo y se congela de golpe cada vez que oye un eco."
+  },
+  {
+   "id": "olegario-cinta",
+   "name": "Olegario Cinta",
+   "epithet": "Sastre de horizontes",
+   "age": "52 años",
+   "world": "Taller donde se remiendan atardeceres",
+   "silhouette": "pera con cinta en la frente y cometa",
+   "personality": "teatral, tierno, perfeccionista",
+   "catchphrase": "Ese atardecer te queda torcido, cariño.",
+   "bio": "Toma medidas a los atardeceres con una cometa y les cose dobladillos de luz para que no se deshilachen.",
+   "build": {
+    "height": 1.3,
+    "head": 1.2,
+    "shoulders": 1.4,
+    "chest": 1.35,
+    "waist": 1.3,
+    "hips": 1.35,
+    "belly": 0.9,
+    "arms": 1.1,
+    "legs": 1.0,
+    "legStyle": "robe"
+   },
+   "colors": {
+    "skin": "#e8c2a0",
+    "hair": "#6b4a2a",
+    "top": "#efe6c8",
+    "bottom": "#c9b98f",
+    "accent": "#ff2bd6",
+    "eye": "#3a2a1a",
+    "shoe": "#7a5a3a"
+   },
+   "hair": {
+    "style": "curly",
+    "length": 0.5
+   },
+   "headgear": "headband",
+   "face": {
+    "glasses": "round",
+    "facial": "mustache",
+    "eyes": "happy",
+    "blush": 0.4
+   },
+   "extras": [
+    "kite",
+    "scarf"
+   ],
+   "motion": {
+    "style": "groovy",
+    "speed": 0.8,
+    "cadence": 1.1,
+    "stride": 0.8,
+    "bounce": 0.7,
+    "lean": 3,
+    "armSwing": 1.0,
+    "sway": 1.3,
+    "tiptoe": 0.2,
+    "float": 0.0,
+    "signature": "groove"
+   },
+   "motionNote": "Camina con pasos cortos y caderas de bailarín de salón, y lanza el brazo como si midiera el horizonte."
+  },
+  {
+   "id": "fermin-callado",
+   "name": "Fermín Callado",
+   "epithet": "Criador de silencios",
+   "age": "29 años",
+   "world": "Vivero de silencios en una torre sin timbre",
+   "silhouette": "poste calvo con auriculares y globo",
+   "personality": "tranquilo, obsesivo, tierno",
+   "catchphrase": "Shhh... este todavía no está listo.",
+   "bio": "Alimenta silencios con migas de algodón y los pasea en globo para que no se rompan antes de tiempo.",
+   "build": {
+    "height": 2.2,
+    "head": 1.0,
+    "shoulders": 1.05,
+    "chest": 0.9,
+    "waist": 0.85,
+    "hips": 0.9,
+    "belly": 0.1,
+    "arms": 0.9,
+    "legs": 1.05,
+    "legStyle": "pants"
+   },
+   "colors": {
+    "skin": "#d1a47a",
+    "hair": "#1f1a17",
+    "top": "#d9a21b",
+    "bottom": "#a67a12",
+    "accent": "#28e0ff",
+    "eye": "#2a1f0a",
+    "shoe": "#5a4210"
+   },
+   "hair": {
+    "style": "bald",
+    "length": 0.0
+   },
+   "headgear": "headphones",
+   "face": {
+    "glasses": "none",
+    "facial": "goatee",
+    "eyes": "sleepy",
+    "blush": 0.2
+   },
+   "extras": [
+    "balloon",
+    "floatOrbs"
+   ],
+   "motion": {
+    "style": "stoic",
+    "speed": 0.75,
+    "cadence": 0.9,
+    "stride": 1.4,
+    "bounce": 0.05,
+    "lean": 1,
+    "armSwing": 0.2,
+    "sway": 0.2,
+    "tiptoe": 0.1,
+    "float": 0.0,
+    "signature": "bow"
+   },
+   "motionNote": "Camina con zancadas larguísimas y rígidas, como si cada paso pudiera despertar a alguien, y frena en seco con una reverencia mínima."
+  }
+ ]
+}
