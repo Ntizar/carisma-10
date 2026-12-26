@@ -85,7 +85,7 @@ void main() {
   col = mix( col, min( base * 1.05 + 0.03, vec3( 1.0 ) ), hi );
   vec3 V = normalize( cameraPosition - vW );
   float rim = pow( 1.0 - clamp( dot( normalize( vN ), V ), 0.0, 1.0 ), 2.4 );
-  col += base.lerp( vec3( 1.0 ), 0.6 ) * 0.42 * rim * 0.9 * lit;
+  col += mix( base, vec3( 1.0 ), 0.6 ) * 0.42 * rim * 0.9 * lit;
   gl_FragColor = vec4( col, 1.0 );
   #include <colorspace_fragment>
 }`;

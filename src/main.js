@@ -5,6 +5,18 @@ import { buildCharacter } from './build.js?v=2';
 import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js?v=2';
 
 const Q = new URLSearchParams(location.search);
+
+// Fichas: las de fábrica (src/specs.js) o las de un JSON externo (?specs=fichas.json).
+// Así se pueden probar personajes generados por otro modelo sin tocar código.
+let SPECS = CHARACTERS;
+if (Q.get('specs')) {
+  try {
+    const r = await fetch(Q.get('specs'), { cache: 'no-store' });
+    const j = await r.json();
+    const list = Array.isArray(j) ? j : j.characters;
+    if (Array.isArray(list) && list.length) SPECS = list;
+  } catch (e) { console.warn('no se pudo cargar', Q.get('specs'), e); }
+}
 const stage = document.getElementById('stage');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Q.get('shot') ? 1 : Math.min(2, window.devicePixelRatio || 1));
@@ -41,7 +53,7 @@ floor.rotation.x = -Math.PI / 2;
 scene.add(floor);
 
 // ---------- construcción de los 10
-const cast = CHARACTERS.map((spec, i) => {
+const cast = SPECS.map((spec, i) => {
   const R = buildCharacter(spec);
   scene.add(R.holder);
   if (R.skin) scene.add(R.skin);

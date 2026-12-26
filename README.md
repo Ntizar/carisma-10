@@ -152,3 +152,40 @@ El salto no venía de cambiar de three.js, sino de cambiar el método de constru
 Pendiente (lo que aún separa esto del repo original): oclusión ambiental y sombras
 proyectadas, blendshapes de expresión, ropa como tela real (sábanas con resortes),
 pelo por mechones finos con línea de guía, y accesorios modelados en vez de compuestos.
+
+## Repositorio
+
+- Este proyecto: <https://github.com/Ntizar/carisma-10>
+- El original: <https://github.com/andrewtdiz/anime-pilot> (MIT © Andrew DiZenzo), añadido
+  como submódulo en `referencia/anime-pilot` para tenerlo al lado sin copiarlo:
+  `git clone --recurse-submodules https://github.com/Ntizar/carisma-10.git`
+- `fichas/qwen4-max.json` es la salida literal del modelo que diseñó los 10 personajes de
+  fábrica; sirve de ejemplo del formato que consume el generador.
+
+## Probar con otros modelos
+
+Las fichas (`src/specs.js`) y el motor (`src/build.js`, `src/motion.js`) están separados a
+propósito: se puede cambiar el que diseña sin tocar el que construye.
+
+```bash
+export OPENAI_API_KEY=sk-...                  # o ~/.hermes/.env, lo lee de ahí si no está exportada
+./tools/generar.py --modelo deepseek-chat --n 10 --salida fichas.json
+python3 -m http.server 8787                   # y abrir http://127.0.0.1:8787/?specs=fichas.json
+```
+
+`?specs=<url>` carga un JSON de fichas en vez de las de fábrica, sin editar nada. Si el
+resultado convence y se quiere fijar como el oficial:
+
+```bash
+./tools/generar.py --modelo qwen4-max --n 10 --salida fichas/qwen4-max.json --specs-js src/specs.js
+bash publicar.sh                              # Cloudflare Pages
+```
+
+Opciones útiles de `tools/generar.py`: `--endpoint` (cualquier API compatible con OpenAI;
+también lee `OPENAI_BASE_URL`), `--clave-env` (qué variable usar), `--n`, `--temperatura`,
+`--max-tokens`, `--reintentos`. Valida que cada ficha traiga `id`, `build`, `colors`,
+`hair`, `face` y `motion`, y repara ids repetidos o con acentos.
+
+El **menú de parámetros** que ve el modelo (proporciones, estilos de pelo, tocados, extras,
+estilos de marcha…) está en `tools/prompt-fichas.txt`. Si añades un tocado o un extra nuevo
+al motor, añádelo también ahí: es el contrato entre el modelo y `build.js`.

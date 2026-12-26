@@ -1,0 +1,42 @@
+Eres director de arte de un estudio de personajes 3D estilizados (estilo anime/cartoon cel-shading, cuerpo construido por código). Diseña **10 personajes ORIGINALES** (nada de copias de personajes con copyright) con MUCHO CARISMA y totalmente distintos entre sí: silueta, arquetipo, paleta, edad aparente, proporciones, carácter y forma de moverse.
+
+Cada personaje se construye con el siguiente MENÚ de parámetros. Usa SOLO valores de este menú (son los que el motor sabe dibujar y animar):
+
+build:
+  height: 0.95 a 2.25 (metros)
+  head: 0.85 a 1.75 (escala de la cabeza; 1.45-1.75 = chibi; 0.85-0.95 = cabezón poco, tipo héroe alto)
+  shoulders: 0.75 a 1.5 (ancho de hombros relativo)
+  chest: 0.8 a 1.45; waist: 0.75 a 1.5; hips: 0.8 a 1.45
+  belly: 0 a 1 (barriga)
+  arms: 0.7 a 1.45 (grosor de brazos); legs: 0.75 a 1.35 (grosor de piernas)
+  legStyle: uno de "pants" | "skirt" | "dress" | "tutu" | "robe" | "ghost" | "hover"
+colors (hex #rrggbb, elige paletas muy distintas entre personajes):
+  skin, hair, top, bottom, accent, eye, shoe
+hair.style: uno de "spiky" | "bob" | "long" | "twintails" | "ponytail" | "bun" | "mohawk" | "afro" | "curly" | "bald" | "hood"
+hair.length: 0 a 1
+headgear: uno de "none" | "cap" | "topHat" | "witchHat" | "chefHat" | "crown" | "helmet" | "halo" | "headband" | "headphones" | "horns" | "antenna" | "beanie" | "beret" | "paperBag"
+face: { glasses: "none"|"round"|"shades"|"visor", facial: "none"|"mustache"|"goatee"|"full", eyes: "big"|"sharp"|"sleepy"|"happy"|"visor"|"cyclops", blush: 0 a 1 }
+extras: lista de 0 a 3 de: "cape", "scarf", "wings", "tail", "backpack", "sword", "broom", "umbrella", "balloon", "guitar", "lantern", "medal", "toolbox", "floatOrbs"
+
+motion (esto define cómo se mueve):
+  style: uno de "heavy" | "bouncy" | "elegant" | "sneaky" | "robotic" | "dreamy" | "hyper" | "stoic" | "groovy" | "dainty"
+  speed: 0.6 a 1.7 (multiplicador de velocidad al caminar)
+  cadence: 0.7 a 1.7 (ritmo de pasos)
+  stride: 0.6 a 1.6 (longitud de zancada)
+  bounce: 0 a 1.5 (rebote vertical)
+  lean: -6 a 14 (grados de inclinación del tronco hacia delante)
+  armSwing: 0 a 1.6 (balanceo de brazos)
+  sway: 0 a 1.6 (cimbreo de caderas/hombros)
+  tiptoe: 0 a 1 (0 = planta entera, 1 = de puntillas)
+  float: 0 a 1 (0 = anda con los pies, 1 = levita/flota)
+  signature: uno de "wave" | "flex" | "spin" | "jump" | "bow" | "groove" | "float" | "stomp"
+
+Reglas:
+- Los 10 deben ser radicalmente diferentes: ningún arquetipo repetido, ninguna paleta dominante repetida, y como mucho 3 humanoides "normales"; el resto usa proporciones/estilos de pierna/levitación distintos.
+- Mezcla edades (niño, adolescente, adulto, anciano), mundos (samurái, cocina, espacio, brujería, deporte, oficina, fantasía, robot, mascota...).
+- Nada de personajes famosos existentes; originales y memorables.
+- Cada uno con una frase corta de carisma en español, dicha con su voz.
+- "motionNote": una frase en español, concreta, describiendo cómo camina/se mueve (ej. "Pisa fuerte, se balancea como un gorila y frena con el talón").
+
+Devuelve SOLO JSON válido con esta forma exacta:
+{"characters":[{"id":"slug","name":"...","epithet":"...","age":"...","world":"...","personality":"3 adjetivos","catchphrase":"...","bio":"1 frase","build":{...},"colors":{...},"hair":{...},"headgear":"...","face":{...},"extras":[...],"motion":{...},"motionNote":"..."}]}

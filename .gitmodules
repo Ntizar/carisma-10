@@ -1,0 +1,3 @@
+[submodule "referencia/anime-pilot"]
+	path = referencia/anime-pilot
+	url = https://github.com/andrewtdiz/anime-pilot.git
