@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los Diez — personajes 3D hechos con código</title>
+<style>
+  :root{
+    --ink:#1d1a17; --ink-2:#5b5248; --paper:#fffdf8; --line:rgba(29,26,23,.12);
+    --accent:#1d1a17;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,sans-serif; color:var(--ink);
+    background:linear-gradient(180deg,#fffdf8 0%,#f6efe1 52%,#e7dac3 100%);
+    overflow:hidden; -webkit-font-smoothing:antialiased;
+  }
+  #stage{position:fixed;inset:0}
+  #stage canvas{display:block;touch-action:none}
+  #titlebar{
+    position:fixed;left:22px;top:20px;max-width:440px;pointer-events:none;transition:opacity .35s;
+  }
+  #titlebar .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+  #titlebar h1{font-size:clamp(30px,4.6vw,46px);line-height:.95;margin:6px 0 8px;letter-spacing:-.03em;font-weight:800}
+  #titlebar p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+  body.focus #titlebar{opacity:0}
+
+  #card{
+    position:fixed;right:20px;top:20px;width:372px;max-height:calc(100% - 150px);overflow:auto;
+    background:rgba(255,253,248,.9);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;
+    backdrop-filter:blur(10px);box-shadow:0 18px 40px -26px rgba(60,40,20,.55);
+    opacity:0;transform:translateY(10px) scale(.985);pointer-events:none;transition:opacity .3s,transform .3s;
+  }
+  #card.on{opacity:1;transform:none;pointer-events:auto}
+  .swatches{display:flex;gap:4px;margin-bottom:10px}
+  .swatches span{width:16px;height:16px;border-radius:5px;border:1px solid rgba(0,0,0,.14)}
+  .eyebrow{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+  #card h2{margin:2px 0 0;font-size:29px;letter-spacing:-.025em;line-height:1}
+  #card .epithet{font-size:14px;color:var(--ink-2);margin-bottom:10px}
+  #card blockquote{margin:0 0 10px;padding-left:11px;border-left:3px solid var(--accent);font-size:15px;line-height:1.32;font-weight:600;font-style:italic}
+  #card .bio{margin:0 0 8px;font-size:13.5px;line-height:1.45}
+  #card .pers{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.4}
+  #card .motionBox{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
+  #card h3{margin:0 0 5px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-2)}
+  #card .motionBox p{margin:0 0 10px;font-size:13.5px;line-height:1.42}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+  .stat label{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:3px}
+  .bar{height:5px;border-radius:4px;background:rgba(29,26,23,.09);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px}
+
+  #hud{
+    position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;
+  }
+  #modes,#chips{display:flex;gap:6px;pointer-events:auto}
+  #modes{
+    background:rgba(255,253,248,.82);border:1px solid var(--line);padding:5px;border-radius:999px;backdrop-filter:blur(8px);
+  }
+  .mode{
+    border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+    padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;
+  }
+  .mode:hover{background:rgba(29,26,23,.06)}
+  .mode.on{background:var(--ink);color:#fff}
+  .mode.back{color:var(--ink-2)}
+  #chips{max-width:100%;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,253,248,.86);
+    color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px 7px 9px;border-radius:999px;cursor:pointer;
+    backdrop-filter:blur(6px);transition:transform .15s,border-color .2s;
+  }
+  .chip i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.on{border-color:var(--ink);background:#fff;box-shadow:0 6px 16px -10px rgba(0,0,0,.5)}
+
+  body.noui #titlebar,body.noui #hud,body.noui #card{display:none}
+
+  .sh{display:none}
+  @media (max-width:900px){
+    #titlebar{left:16px;top:14px;right:16px;max-width:none}
+    #titlebar p{font-size:12.5px}
+    #card{left:12px;right:12px;top:12px;width:auto;max-height:36vh;padding:13px 14px;border-radius:18px}
+    #card h2{font-size:24px}
+    #card .bio{font-size:13px}
+    #card .motionBox{margin-top:11px;padding-top:10px}
+    .stats{grid-template-columns:1fr 1fr;gap:6px 10px}
+    #hud{padding:10px 10px calc(10px + env(safe-area-inset-bottom));gap:8px}
+    #modes{padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+    #modes::-webkit-scrollbar{display:none}
+    .mode{padding:7px 10px;font-size:12px}
+    .chip{font-size:12px;padding:6px 10px 6px 8px}
+    .full{display:none}.sh{display:inline}
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="titlebar">
+  <div class="k">Hecho con código · cero modelos importados</div>
+  <h1>Los Diez</h1>
+  <p>Diez personajes 3D diseñados por <b>qwen4-max</b> y construidos con el método de <b>anime-pilot</b>: esqueleto propio, cel-shading con tinta, forma de andar medida y muelles en pelo, capas y colas. Arrastra para girar · toca un nombre para conocerlo.</p>
+</div>
+
+<aside id="card"></aside>
+
+<div id="hud">
+  <div id="modes"></div>
+  <div id="chips"></div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
