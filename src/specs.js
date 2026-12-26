@@ -1,608 +1,655 @@
-// 10 personajes diseñados por qwen4-max (api.nan.builders) y construidos por código.
+// 10 personajes diseñados por qwen4-35b-a3b (api.nan.builders) con el prompt anti-típico v3
+// (oficio imposible, silueta descrita, cabeza y piernas raras, asimetría) y construidos por código.
+// Regenerar con: python3 tools/generar.py --modelo qwen4-35b-a3b --n 10 --salida fichas/x.json
 export const CHARACTERS = [
  {
-  "id": "mochi-brasa",
-  "name": "Mochi Brasa",
-  "epithet": "El Fogón de Bolsillo",
-  "age": "niño, 9 años",
-  "world": "cocina callejera / mercado nocturno",
-  "personality": "explosivo, generoso, cabezota",
-  "catchphrase": "¡Si no quema un poquito, no cuenta como receta!",
-  "bio": "Heredó el puesto de fideos de su abuelo y cocina de puntillas sobre un cajón para alcanzar los fogones.",
+  "id": "onda-muda",
+  "name": "Onda Muda",
+  "epithet": "Peritadora de Pausas",
+  "age": "adulta (41 aparentes)",
+  "world": "El Foso de las Campanas Ahogadas, donde se valora cada hueco de conversación antes de que se enfríe",
+  "silhouette": "cono altísimo con tetera y cola arrastrada",
+  "personality": "solemne, tacaña, tierna",
+  "catchphrase": "Eso suena a dinero. ¿A cuánto lo dejamos?",
+  "bio": "Avala los huecos que la gente se queda callada y los guarda en frascos de petróleo para venderlos en temporada alta.",
   "build": {
-   "height": 0.99,
-   "head": 1.72,
-   "shoulders": 0.9,
-   "chest": 1.1,
-   "waist": 1.2,
-   "hips": 1.0,
-   "belly": 0.75,
-   "arms": 1.0,
-   "legs": 0.85,
-   "legStyle": "pants"
-  },
-  "colors": {
-   "skin": "#f7d9b0",
-   "hair": "#7a3b12",
-   "top": "#fff3e0",
-   "bottom": "#e2452f",
-   "accent": "#ffb03a",
-   "eye": "#4a2410",
-   "shoe": "#8c3b1e"
-  },
-  "hair": {
-   "style": "curly",
-   "length": 0.35
-  },
-  "headgear": "chefHat",
-  "face": {
-   "glasses": "none",
-   "facial": "none",
-   "eyes": "happy",
-   "blush": 0.8
-  },
-  "extras": [
-   "scarf"
-  ],
-  "motion": {
-   "style": "bouncy",
-   "speed": 1.45,
-   "cadence": 1.6,
-   "stride": 0.7,
-   "bounce": 1.2,
-   "lean": 8,
-   "armSwing": 1.3,
-   "sway": 0.7,
-   "tiptoe": 0.35,
-   "float": 0,
-   "signature": "jump"
-  },
-  "motionNote": "Da pasitos cortos y rapidísimos rebotando sobre la barriga, con el gorro siempre a punto de caerse hacia delante.",
-  "meta": {}
- },
- {
-  "id": "abuela-kiriha",
-  "name": "Abuela Kiriha",
-  "epithet": "La Hoja que No Tiembla",
-  "age": "anciana, 78 años",
-  "world": "samurái / dojo de montaña",
-  "personality": "serena, cortante, socarrona",
-  "catchphrase": "Respira. Ya has perdido; solo que aún no lo sabes.",
-  "bio": "Lleva cuarenta años enseñando a espadachines que la velocidad está sobrevalorada y el silencio no.",
-  "build": {
-   "height": 1.74,
-   "head": 0.9,
-   "shoulders": 1.0,
-   "chest": 0.9,
-   "waist": 0.8,
-   "hips": 0.9,
-   "belly": 0.1,
+   "height": 2.1,
+   "head": 1.0,
+   "shoulders": 0.95,
+   "chest": 1.0,
+   "waist": 0.78,
+   "hips": 1.05,
+   "belly": 0.15,
    "arms": 0.8,
-   "legs": 0.85,
-   "legStyle": "robe"
+   "legs": 1.0,
+   "headShape": "egg",
+   "legLen": 1.2,
+   "asym": 0.2,
+   "legStyle": "tail"
   },
   "colors": {
-   "skin": "#e8c9a8",
-   "hair": "#eef1f6",
-   "top": "#2b3a67",
-   "bottom": "#141a30",
-   "accent": "#c0c8d8",
-   "eye": "#3d4a63",
-   "shoe": "#1b1f2a"
+   "skin": "#cfe6df",
+   "hair": "#0d2f35",
+   "top": "#14545c",
+   "bottom": "#0a2b31",
+   "accent": "#ff3ea5",
+   "eye": "#ffe66b",
+   "shoe": "#071b1f"
   },
   "hair": {
-   "style": "bun",
+   "style": "hood",
    "length": 0.5
   },
-  "headgear": "headband",
-  "face": {
-   "glasses": "none",
-   "facial": "none",
-   "eyes": "sharp",
-   "blush": 0
-  },
-  "extras": [
-   "sword"
-  ],
-  "motion": {
-   "style": "stoic",
-   "speed": 0.7,
-   "cadence": 0.8,
-   "stride": 1.45,
-   "bounce": 0.05,
-   "lean": 2,
-   "armSwing": 0.35,
-   "sway": 0.2,
-   "tiptoe": 0.55,
-   "float": 0,
-   "signature": "bow"
-  },
-  "motionNote": "Desliza el kimono en zancadas largas y silenciosas, torso inmóvil, y se detiene en seco sin balancearse nada.",
-  "meta": {}
- },
- {
-  "id": "nomina-7",
-  "name": "NÓMINA-7",
-  "epithet": "El Empleado del Mes Eterno",
-  "age": "3 años de servicio (adulto laboral)",
-  "world": "oficina infinita / burocracia automatizada",
-  "personality": "meticuloso, leal, literal",
-  "catchphrase": "Su solicitud está aprobada. Su alma, en revisión.",
-  "bio": "Un autómata de contabilidad que sigue fichando cada mañana en una planta que ya nadie ocupa.",
-  "build": {
-   "height": 1.95,
-   "head": 1.0,
-   "shoulders": 1.45,
-   "chest": 1.3,
-   "waist": 0.8,
-   "hips": 0.85,
-   "belly": 0,
-   "arms": 1.2,
-   "legs": 1.0,
-   "legStyle": "hover"
-  },
-  "colors": {
-   "skin": "#b8c4cc",
-   "hair": "#4a5560",
-   "top": "#6b7780",
-   "bottom": "#3d4750",
-   "accent": "#2ee6c8",
-   "eye": "#ffd166",
-   "shoe": "#2a3138"
-  },
-  "hair": {
-   "style": "bald",
-   "length": 0
-  },
-  "headgear": "antenna",
-  "face": {
-   "glasses": "visor",
-   "facial": "none",
-   "eyes": "visor",
-   "blush": 0
-  },
-  "extras": [
-   "toolbox"
-  ],
-  "motion": {
-   "style": "robotic",
-   "speed": 1.05,
-   "cadence": 1.5,
-   "stride": 0.9,
-   "bounce": 0.1,
-   "lean": 0,
-   "armSwing": 0.25,
-   "sway": 0.1,
-   "tiptoe": 0,
-   "float": 0.45,
-   "signature": "flex"
-  },
-  "motionNote": "Avanza flotando a media altura con sacudidas de servo cada dos pasos y gira el torso entero antes de girar la cabeza.",
-  "meta": {}
- },
- {
-  "id": "vela-cardo",
-  "name": "Vela Cardo",
-  "epithet": "La Alumna que Reprobó Gravedad",
-  "age": "adolescente, 16 años",
-  "world": "brujería / academia nocturna",
-  "personality": "irónica, dispersa, tierna",
-  "catchphrase": "No estoy flotando por vaga... es que el suelo me cae mal.",
-  "bio": "Repite segundo curso porque todos sus hechizos funcionan al revés, incluido el de aterrizar.",
-  "build": {
-   "height": 1.52,
-   "head": 1.3,
-   "shoulders": 0.8,
-   "chest": 0.85,
-   "waist": 0.78,
-   "hips": 0.95,
-   "belly": 0.05,
-   "arms": 0.75,
-   "legs": 0.8,
-   "legStyle": "ghost"
-  },
-  "colors": {
-   "skin": "#e6d5f2",
-   "hair": "#3b1f5e",
-   "top": "#5b2a86",
-   "bottom": "#2a1440",
-   "accent": "#b6ff3d",
-   "eye": "#b6ff3d",
-   "shoe": "#1a0f2b"
-  },
-  "hair": {
-   "style": "twintails",
-   "length": 0.85
-  },
-  "headgear": "witchHat",
+  "headgear": "teapot",
   "face": {
    "glasses": "none",
    "facial": "none",
    "eyes": "sleepy",
-   "blush": 0.25
+   "blush": 0.05
   },
   "extras": [
-   "broom",
-   "lantern"
+   "lantern",
+   "balloon"
   ],
   "motion": {
-   "style": "dreamy",
-   "speed": 0.85,
-   "cadence": 0.9,
-   "stride": 1.1,
-   "bounce": 0.4,
-   "lean": -3,
-   "armSwing": 0.6,
-   "sway": 1.0,
-   "tiptoe": 0.8,
-   "float": 0.85,
-   "signature": "float"
+   "style": "elegant",
+   "speed": 0.6,
+   "cadence": 0.7,
+   "stride": 0.9,
+   "bounce": 0.05,
+   "lean": 1,
+   "armSwing": 0.25,
+   "sway": 0.9,
+   "tiptoe": 0.3,
+   "float": 0.25,
+   "signature": "bow"
   },
-  "motionNote": "Se deja llevar boca arriba como una medusa, con el bajo del vestido deshaciéndose en niebla y las coletas retrasadas medio segundo.",
+  "motionNote": "Se desliza arrastrando la cola y, antes de hablar, hace una reverencia que dura demasiado.",
   "meta": {}
  },
  {
-  "id": "bruno-kilovatio",
-  "name": "Bruno Kilovatio",
-  "epithet": "El Muro que Saluda",
-  "age": "adulto, 29 años",
-  "world": "deporte / liga de demolición",
-  "personality": "atronador, noble, teatrero",
-  "catchphrase": "¡Choca conmigo, que el abrazo es gratis!",
-  "bio": "Capitán invicto de un equipo que solo juega contra maquinaria pesada y jamás ha perdido a un compañero.",
+  "id": "panfilo-rueda",
+  "name": "Pánfilo Rueda",
+  "epithet": "Dictaminador de Ronquidos",
+  "age": "adolescente (14, con tres siglos de oficio)",
+  "world": "La Academia Municipal del Ronco, en los Divanes Públicos de Villahampa",
+  "silhouette": "bola con farol de lámpara sobre una rueda",
+  "personality": "agrio, metódico, celoso",
+  "catchphrase": "Treinta decibeles y medio punto menos por cariño.",
+  "bio": "Sobrevive sobre una rueda calificando el reposo ajeno con una libreta que nunca le pide permiso a nadie.",
   "build": {
-   "height": 2.22,
-   "head": 0.86,
-   "shoulders": 1.5,
-   "chest": 1.45,
-   "waist": 1.05,
-   "hips": 1.1,
-   "belly": 0.15,
-   "arms": 1.45,
-   "legs": 1.35,
-   "legStyle": "pants"
+   "height": 0.98,
+   "head": 1.6,
+   "shoulders": 0.8,
+   "chest": 0.9,
+   "waist": 1.25,
+   "hips": 1.35,
+   "belly": 0.6,
+   "arms": 0.75,
+   "legs": 0.8,
+   "headShape": "wide",
+   "legLen": 0.8,
+   "asym": 0.1,
+   "legStyle": "wheel"
   },
   "colors": {
-   "skin": "#8d5524",
-   "hair": "#1a1a1a",
-   "top": "#ffd400",
-   "bottom": "#22252a",
-   "accent": "#ff5a00",
-   "eye": "#2b1a0e",
-   "shoe": "#f2f2f2"
+   "skin": "#f4cfa4",
+   "hair": "#7a4d18",
+   "top": "#c98a1e",
+   "bottom": "#7d5410",
+   "accent": "#c6ff3d",
+   "eye": "#3b2a12",
+   "shoe": "#4a3410"
   },
   "hair": {
    "style": "mohawk",
-   "length": 0.45
+   "length": 0.2
   },
-  "headgear": "horns",
+  "headgear": "lampshade",
   "face": {
-   "glasses": "none",
-   "facial": "full",
+   "glasses": "round",
+   "facial": "none",
    "eyes": "sharp",
-   "blush": 0.1
+   "blush": 0.2
   },
   "extras": [
-   "cape",
+   "sign",
    "medal"
   ],
   "motion": {
-   "style": "heavy",
-   "speed": 0.8,
-   "cadence": 0.75,
-   "stride": 1.55,
-   "bounce": 0.25,
-   "lean": 6,
-   "armSwing": 1.5,
-   "sway": 1.35,
-   "tiptoe": 0,
+   "style": "dainty",
+   "speed": 1.0,
+   "cadence": 1.5,
+   "stride": 0.5,
+   "bounce": 0.5,
+   "lean": 5,
+   "armSwing": 0.4,
+   "sway": 1.2,
+   "tiptoe": 0.5,
    "float": 0,
-   "signature": "stomp"
-  },
-  "motionNote": "Clava el talón, balancea los hombros como un gorila y hace temblar el suelo un instante antes de frenar.",
-  "meta": {}
- },
- {
-  "id": "bloop-pomelo",
-  "name": "Bloop Pomelo",
-  "epithet": "La Bolita que Rebota",
-  "age": "edad desconocida (criatura bebé)",
-  "world": "mascota / nave de carga perdida",
-  "personality": "escandaloso, pegajoso, valiente",
-  "catchphrase": "¡Bloop! ¡Bloop-bloop! (traducción: ¡yo te sigo!)",
-  "bio": "Un tripulante de un solo ojo que se coló en una caja de fruta y ahora es la mascota oficial de quien lo alimente.",
-  "build": {
-   "height": 0.95,
-   "head": 1.75,
-   "shoulders": 0.75,
-   "chest": 1.0,
-   "waist": 1.1,
-   "hips": 1.2,
-   "belly": 0.95,
-   "arms": 0.7,
-   "legs": 0.75,
-   "legStyle": "hover"
-  },
-  "colors": {
-   "skin": "#8ef0d0",
-   "hair": "#5fd7b4",
-   "top": "#ff8fc7",
-   "bottom": "#ffd6e8",
-   "accent": "#ffffff",
-   "eye": "#1b2b3a",
-   "shoe": "#ff8fc7"
-  },
-  "hair": {
-   "style": "spiky",
-   "length": 0.2
-  },
-  "headgear": "none",
-  "face": {
-   "glasses": "none",
-   "facial": "none",
-   "eyes": "cyclops",
-   "blush": 0.6
-  },
-  "extras": [
-   "balloon",
-   "tail"
-  ],
-  "motion": {
-   "style": "hyper",
-   "speed": 1.7,
-   "cadence": 1.7,
-   "stride": 0.6,
-   "bounce": 1.5,
-   "lean": 12,
-   "armSwing": 1.6,
-   "sway": 1.4,
-   "tiptoe": 1,
-   "float": 0.55,
    "signature": "spin"
   },
-  "motionNote": "No camina: da saltitos-brinco en el sitio, se inclina tanto que casi se cae de nariz y corrige con la cola.",
+  "motionNote": "Rodaja en zigzag, frena con una rueda en el aire y anota sin mirar.",
   "meta": {}
  },
  {
-  "id": "ramona-vinilo",
-  "name": "Ramona Vinilo",
-  "epithet": "La Reina del Bajo Cósmico",
-  "age": "adulta, 34 años",
-  "world": "música / club de azotea",
-  "personality": "magnética, pícara, implacable",
-  "catchphrase": "Cariño, si no te mueve, no es mi canción: es tu excusa.",
-  "bio": "Bajista y dueña del único local donde la pista de baile gira más rápido que los clientes.",
+  "id": "nicanor-vidala",
+  "name": "Nicanor Vidala",
+  "epithet": "Empalmador de Horizontes",
+  "age": "adulto (58)",
+  "world": "La Cordillera de los Salones Repetidos, donde se cose el fondo lejano con láminas pulidas",
+  "silhouette": "torre bajo manto triangular con un disco encima",
+  "personality": "obsesivo, sereno, pedante",
+  "catchphrase": "Cuidado: ese pasillo te devuelve mejorado.",
+  "bio": "Cose retazos de lejano para que los pasillos infinitos no se caigan a pedazos a mitad de la semana.",
   "build": {
-   "height": 1.8,
-   "head": 1.05,
+   "height": 2.2,
+   "head": 0.88,
    "shoulders": 1.15,
-   "chest": 1.2,
-   "waist": 0.8,
-   "hips": 1.45,
-   "belly": 0.2,
-   "arms": 0.9,
-   "legs": 1.0,
-   "legStyle": "dress"
-  },
-  "colors": {
-   "skin": "#5a3220",
-   "hair": "#14100f",
-   "top": "#ff2e88",
-   "bottom": "#00c2c7",
-   "accent": "#ffe066",
-   "eye": "#3b1f2b",
-   "shoe": "#ffe066"
-  },
-  "hair": {
-   "style": "afro",
-   "length": 0.9
-  },
-  "headgear": "topHat",
-  "face": {
-   "glasses": "shades",
-   "facial": "none",
-   "eyes": "big",
-   "blush": 0.5
-  },
-  "extras": [
-   "guitar"
-  ],
-  "motion": {
-   "style": "groovy",
-   "speed": 1.1,
-   "cadence": 1.25,
-   "stride": 1.05,
-   "bounce": 0.55,
-   "lean": -2,
-   "armSwing": 0.9,
-   "sway": 1.6,
-   "tiptoe": 0.6,
-   "float": 0,
-   "signature": "groove"
-  },
-  "motionNote": "Camina marcando el contratiempo con la cadera, hombro adelantado y un pequeño golpe de tacón en cada segundo paso.",
-  "meta": {}
- },
- {
-  "id": "comandante-zenit",
-  "name": "Comandante Zenit",
-  "epithet": "La Jardinera de Órbita",
-  "age": "adulta, 38 años",
-  "world": "espacio / invernadero orbital",
-  "personality": "templada, curiosa, obstinada",
-  "catchphrase": "Aquí dentro hay tomate. Fuera, el vacío. Prioridades claras.",
-  "bio": "Mantiene vivo el último huerto en gravedad cero y habla con cada planta como si fuera tripulación.",
-  "build": {
-   "height": 1.68,
-   "head": 1.15,
-   "shoulders": 1.25,
-   "chest": 1.25,
-   "waist": 1.1,
-   "hips": 1.15,
+   "chest": 1.1,
+   "waist": 0.85,
+   "hips": 0.95,
    "belly": 0.1,
-   "arms": 1.25,
-   "legs": 1.2,
-   "legStyle": "pants"
+   "arms": 0.9,
+   "legs": 0.9,
+   "headShape": "long",
+   "legLen": 1.55,
+   "asym": 0.25,
+   "legStyle": "robe"
   },
   "colors": {
-   "skin": "#e9b98f",
-   "hair": "#c94f2a",
-   "top": "#f4f7fb",
-   "bottom": "#1f4fd8",
-   "accent": "#ff7a1a",
-   "eye": "#2f6f4e",
-   "shoe": "#dfe6ef"
+   "skin": "#ded8ea",
+   "hair": "#f2eefb",
+   "top": "#9b8cc4",
+   "bottom": "#5f5286",
+   "accent": "#35e6ff",
+   "eye": "#ffffff",
+   "shoe": "#40356b"
   },
   "hair": {
    "style": "ponytail",
    "length": 0.6
   },
-  "headgear": "helmet",
+  "headgear": "halo",
+  "face": {
+   "glasses": "shades",
+   "facial": "full",
+   "eyes": "sharp",
+   "blush": 0
+  },
+  "extras": [
+   "floatOrbs",
+   "cape"
+  ],
+  "motion": {
+   "style": "stoic",
+   "speed": 0.7,
+   "cadence": 0.8,
+   "stride": 1.5,
+   "bounce": 0,
+   "lean": 8,
+   "armSwing": 0.3,
+   "sway": 0.2,
+   "tiptoe": 0,
+   "float": 0,
+   "signature": "stomp"
+  },
+  "motionNote": "Da zancas larguísimas y exactas, y planta el pie como una regla antes de medir.",
+  "meta": {}
+ },
+ {
+  "id": "tabida-ceniza",
+  "name": "Tábida Ceniza",
+  "epithet": "Alisadora de Penumbras",
+  "age": "adulta (36)",
+  "world": "El Sindicato de Sombras, en la azotea del Penumbro, donde se planchan las medias luces",
+  "silhouette": "maciza de hombro único sobre cola de humo",
+  "personality": "estoica, bruta, melancólica",
+  "catchphrase": "Le he dejado el suelo más negro que nunca.",
+  "bio": "Plancha las arrugas de luz que quedan colgando después de cada eclipse para que nadie se resbale con ellas.",
+  "build": {
+   "height": 1.78,
+   "head": 0.95,
+   "shoulders": 1.2,
+   "chest": 1.05,
+   "waist": 1.0,
+   "hips": 1.0,
+   "belly": 0.2,
+   "arms": 1.2,
+   "legs": 0.95,
+   "headShape": "box",
+   "legLen": 1.05,
+   "asym": 0.75,
+   "legStyle": "ghost"
+  },
+  "colors": {
+   "skin": "#9c8f8a",
+   "hair": "#e6e1d6",
+   "top": "#33383c",
+   "bottom": "#1e2226",
+   "accent": "#eaff00",
+   "eye": "#eaff00",
+   "shoe": "#101315"
+  },
+  "hair": {
+   "style": "bun",
+   "length": 0.25
+  },
+  "headgear": "bucket",
+  "face": {
+   "glasses": "visor",
+   "facial": "none",
+   "eyes": "sleepy",
+   "blush": 0
+  },
+  "extras": [
+   "umbrella",
+   "scarf"
+  ],
+  "motion": {
+   "style": "heavy",
+   "speed": 0.65,
+   "cadence": 0.75,
+   "stride": 0.8,
+   "bounce": 0.1,
+   "lean": 12,
+   "armSwing": 0.9,
+   "sway": 0.3,
+   "tiptoe": 0,
+   "float": 0.2,
+   "signature": "wave"
+  },
+  "motionNote": "Arrastra el pie derecho como una fregona y barre el aire con el hombro alto.",
+  "meta": {}
+ },
+ {
+  "id": "kili-vatios",
+  "name": "Kili Vatios",
+  "epithet": "Contable de Truenos Menores",
+  "age": "niño (9)",
+  "world": "La Cámara de Tormentas de Barrio Alto, donde se liquidan los estruendos de segunda mano",
+  "silhouette": "pelota sobre un nubejo con dos cables",
+  "personality": "minucioso, eufórico, tramposo",
+  "catchphrase": "Un estruendo, dos céntimos... y en rojo, por cierto.",
+  "bio": "Lleva la contabilidad de cada trueno pequeño del vecindario y cobra en polvo de metal.",
+  "build": {
+   "height": 1.02,
+   "head": 1.55,
+   "shoulders": 0.85,
+   "chest": 0.9,
+   "waist": 1.0,
+   "hips": 1.0,
+   "belly": 0.3,
+   "arms": 0.75,
+   "legs": 0.8,
+   "headShape": "round",
+   "legLen": 0.9,
+   "asym": 0.05,
+   "legStyle": "cloud"
+  },
+  "colors": {
+   "skin": "#f8c9a4",
+   "hair": "#6f7d8a",
+   "top": "#e6ecf0",
+   "bottom": "#7f8b96",
+   "accent": "#ff7a00",
+   "eye": "#2ad4ff",
+   "shoe": "#333c45"
+  },
+  "hair": {
+   "style": "spiky",
+   "length": 0.3
+  },
+  "headgear": "headphones",
+  "face": {
+   "glasses": "none",
+   "facial": "none",
+   "eyes": "happy",
+   "blush": 0.35
+  },
+  "extras": [
+   "kite",
+   "backpack"
+  ],
+  "motion": {
+   "style": "hyper",
+   "speed": 1.5,
+   "cadence": 1.6,
+   "stride": 1.0,
+   "bounce": 1.2,
+   "lean": 3,
+   "armSwing": 1.4,
+   "sway": 1.3,
+   "tiptoe": 0.2,
+   "float": 0.7,
+   "signature": "jump"
+  },
+  "motionNote": "Flota en saltitos de rana y da vueltas en el aire cuando una suma no cuadra.",
+  "meta": {}
+ },
+ {
+  "id": "yela-garganta",
+  "name": "Yela Garganta",
+  "epithet": "Subastadora de Bostezos",
+  "age": "adulta (29)",
+  "world": "La Lonja de Mediodía, un mercado cerrado justo cuando todo el mundo cierra los ojos",
+  "silhouette": "bola con megáfono y un brazo descomunal",
+  "personality": "estridente, generosa, caótica",
+  "catchphrase": "¡En mejora, señores, con contagio incluido!",
+  "bio": "Vende bostezos por lotes con certificado de contagio y ya ha arruinado cuatro asambleas enteras.",
+  "build": {
+   "height": 1.88,
+   "head": 1.05,
+   "shoulders": 1.0,
+   "chest": 1.15,
+   "waist": 0.9,
+   "hips": 1.1,
+   "belly": 0.25,
+   "arms": 1.35,
+   "legs": 1.05,
+   "headShape": "egg",
+   "legLen": 1.1,
+   "asym": 0.85,
+   "legStyle": "pants"
+  },
+  "colors": {
+   "skin": "#e8a87c",
+   "hair": "#24172b",
+   "top": "#ff6f5e",
+   "bottom": "#7a2f4a",
+   "accent": "#7a3cff",
+   "eye": "#fff2c0",
+   "shoe": "#3d1220"
+  },
+  "hair": {
+   "style": "long",
+   "length": 0.9
+  },
+  "headgear": "megaphone",
   "face": {
    "glasses": "none",
    "facial": "none",
    "eyes": "big",
-   "blush": 0.35
+   "blush": 0.5
   },
   "extras": [
-   "backpack",
-   "floatOrbs"
+   "flag",
+   "balloon"
   ],
   "motion": {
-   "style": "elegant",
-   "speed": 0.9,
-   "cadence": 0.85,
-   "stride": 1.25,
-   "bounce": 0.7,
-   "lean": 3,
-   "armSwing": 0.8,
-   "sway": 0.45,
-   "tiptoe": 0.7,
-   "float": 0.6,
-   "signature": "wave"
+   "style": "groovy",
+   "speed": 1.3,
+   "cadence": 1.3,
+   "stride": 1.1,
+   "bounce": 1.0,
+   "lean": 6,
+   "armSwing": 1.5,
+   "sway": 1.5,
+   "tiptoe": 0.4,
+   "float": 0,
+   "signature": "groove"
   },
-  "motionNote": "Avanza en cámara lenta con pasos de astronauta, sube y baja suavemente y usa los brazos como remos para girar.",
+  "motionNote": "Camina en zigzag marcando compás y, cada tres pasos, se gira entera de golpe.",
   "meta": {}
  },
  {
-  "id": "reina-alfiler-ix",
-  "name": "Reina Alfiler IX",
-  "epithet": "Su Majestad de un Dedal",
-  "age": "niña aparente, 300 años reales",
-  "world": "fantasía / reino bajo el felpudo",
-  "personality": "altiva, dramática, adorable",
-  "catchphrase": "¡Arrodíllate! Con cuidado, que estoy a la altura de tu rodilla.",
-  "bio": "Gobierna un reino del tamaño de una mesilla y declara la guerra a cualquier aspiradora que se acerque.",
+  "id": "mostacho-rancio",
+  "name": "Mostacho Rancio",
+  "epithet": "Cartógrafo de Olores",
+  "age": "anciano (74)",
+  "world": "La Ciudad de los Vientos Torcidos, donde cada calle huele a otra cosa según la hora",
+  "silhouette": "pera de nariz enorme sobre dos palillos",
+  "personality": "curioso, mentiroso, delicado",
+  "catchphrase": "Aquí huele a martes y a traición, a la izquierda.",
+  "bio": "Dibuja mapas comestibles de corrientes que apestan y los vende a gente que ya no recuerda su barrio.",
   "build": {
-   "height": 1.08,
-   "head": 1.55,
-   "shoulders": 0.78,
-   "chest": 0.82,
-   "waist": 0.75,
-   "hips": 0.85,
-   "belly": 0.1,
-   "arms": 0.72,
-   "legs": 0.78,
-   "legStyle": "tutu"
+   "height": 1.32,
+   "head": 1.15,
+   "shoulders": 0.9,
+   "chest": 0.95,
+   "waist": 1.15,
+   "hips": 1.1,
+   "belly": 0.45,
+   "arms": 0.8,
+   "legs": 0.85,
+   "headShape": "pear",
+   "legLen": 0.78,
+   "asym": 0.35,
+   "legStyle": "pants"
   },
   "colors": {
-   "skin": "#f3e3c3",
-   "hair": "#2f6f4e",
-   "top": "#fff6e5",
-   "bottom": "#2f6f4e",
-   "accent": "#e8b4c8",
-   "eye": "#7a4b2a",
-   "shoe": "#cfa84a"
+   "skin": "#cbb490",
+   "hair": "#ded9c8",
+   "top": "#6b7a2f",
+   "bottom": "#3f4a1c",
+   "accent": "#00ff9c",
+   "eye": "#b6ff2e",
+   "shoe": "#2f3516"
   },
   "hair": {
-   "style": "long",
-   "length": 0.95
+   "style": "curly",
+   "length": 0.25
   },
-  "headgear": "crown",
+  "headgear": "cap",
+  "face": {
+   "glasses": "round",
+   "facial": "mustache",
+   "eyes": "sharp",
+   "blush": 0.2
+  },
+  "extras": [
+   "toolbox",
+   "flag"
+  ],
+  "motion": {
+   "style": "sneaky",
+   "speed": 0.8,
+   "cadence": 1.2,
+   "stride": 0.6,
+   "bounce": 0.25,
+   "lean": 10,
+   "armSwing": 0.6,
+   "sway": 0.8,
+   "tiptoe": 0.8,
+   "float": 0,
+   "signature": "flex"
+  },
+  "motionNote": "Avanza de puntillas olfateando el suelo y se congela cuando pilla una corriente.",
+  "meta": {}
+ },
+ {
+  "id": "nadia-nadie",
+  "name": "Nadia Nadié",
+  "epithet": "Repartidora de Olvidos",
+  "age": "adoptecente (17)",
+  "world": "El Correo de los Buzones Grises, un servicio que solo entrega lo que ya nadie reclama",
+  "silhouette": "bolsa de papel flotando sin pies",
+  "personality": "taciturna, amable, difusa",
+  "catchphrase": "Firme aquí... en la cabeza no hace falta.",
+  "bio": "Reparte paquetes que contienen cosas que preferirías no recordar y nunca devuelve nadie nada.",
+  "build": {
+   "height": 1.62,
+   "head": 1.0,
+   "shoulders": 0.85,
+   "chest": 0.85,
+   "waist": 0.8,
+   "hips": 0.95,
+   "belly": 0.05,
+   "arms": 0.75,
+   "legs": 0.8,
+   "headShape": "round",
+   "legLen": 1.1,
+   "asym": 0.1,
+   "legStyle": "hover"
+  },
+  "colors": {
+   "skin": "#e9dfe0",
+   "hair": "#a89aa8",
+   "top": "#7a1f3d",
+   "bottom": "#3c0f20",
+   "accent": "#ff5ad1",
+   "eye": "#d9f2ff",
+   "shoe": "#210a13"
+  },
+  "hair": {
+   "style": "bob",
+   "length": 0.2
+  },
+  "headgear": "paperBag",
+  "face": {
+   "glasses": "none",
+   "facial": "none",
+   "eyes": "cyclops",
+   "blush": 0
+  },
+  "extras": [
+   "backpack",
+   "umbrella"
+  ],
+  "motion": {
+   "style": "dreamy",
+   "speed": 0.75,
+   "cadence": 0.9,
+   "stride": 0.7,
+   "bounce": 0.15,
+   "lean": -2,
+   "armSwing": 0.35,
+   "sway": 0.6,
+   "tiptoe": 1,
+   "float": 0.85,
+   "signature": "float"
+  },
+  "motionNote": "Flota a dos dedos del suelo y entrega los paquetes sin mirar adentro.",
+  "meta": {}
+ },
+ {
+  "id": "meliton-gorgori",
+  "name": "Melitón Gorgorí",
+  "epithet": "Destilador de Risas",
+  "age": "anciano (83)",
+  "world": "Los Alambiques del Valle Agrio, donde se cuece la alegría tostada a fuego lento",
+  "silhouette": "bola baja con cubo y manto ancho",
+  "personality": "alborotado, cariñoso, imprudente",
+  "catchphrase": "Tres gotas y se le acaba la cara seria.",
+  "bio": "Destila carcajadas en cubos de cobre y las reparte en gotitas a cambio de secretos medianos.",
+  "build": {
+   "height": 1.24,
+   "head": 1.3,
+   "shoulders": 0.95,
+   "chest": 1.2,
+   "waist": 1.3,
+   "hips": 1.2,
+   "belly": 0.7,
+   "arms": 0.95,
+   "legs": 0.95,
+   "headShape": "round",
+   "legLen": 0.85,
+   "asym": 0.2,
+   "legStyle": "robe"
+  },
+  "colors": {
+   "skin": "#d99a6c",
+   "hair": "#ffffff",
+   "top": "#2244cc",
+   "bottom": "#14286f",
+   "accent": "#ffd400",
+   "eye": "#00e5ff",
+   "shoe": "#0b1a4a"
+  },
+  "hair": {
+   "style": "afro",
+   "length": 0.75
+  },
+  "headgear": "helmet",
+  "face": {
+   "glasses": "round",
+   "facial": "full",
+   "eyes": "happy",
+   "blush": 0.4
+  },
+  "extras": [
+   "floatOrbs",
+   "scarf"
+  ],
+  "motion": {
+   "style": "bouncy",
+   "speed": 1.1,
+   "cadence": 1.1,
+   "stride": 0.8,
+   "bounce": 0.9,
+   "lean": 7,
+   "armSwing": 1.1,
+   "sway": 1.0,
+   "tiptoe": 0.2,
+   "float": 0.1,
+   "signature": "spin"
+  },
+  "motionNote": "Rebota como un saquito de patatas y tropieza con su propia barriga.",
+  "meta": {}
+ },
+ {
+  "id": "mencia-chapa",
+  "name": "Mencia Chapa",
+  "epithet": "Cerrajera de Puertas Inventadas",
+  "age": "adulta (45)",
+  "world": "El Callejón de lo que No Se Menciona, donde hay cuatrocientas entradas a sitios que nunca existieron",
+  "silhouette": "losa ancha de hombros con cuernos y caja",
+  "personality": "seca, leal, implacable",
+  "catchphrase": "No existe, pero aguántale: por dentro es una casa entera.",
+  "bio": "Abre lo que nadie ha cerrado y cierra lo que nadie habría querido encontrar.",
+  "build": {
+   "height": 1.94,
+   "head": 0.9,
+   "shoulders": 1.45,
+   "chest": 1.3,
+   "waist": 1.1,
+   "hips": 1.15,
+   "belly": 0.35,
+   "arms": 1.3,
+   "legs": 1.2,
+   "headShape": "box",
+   "legLen": 1.15,
+   "asym": 0.65,
+   "legStyle": "pants"
+  },
+  "colors": {
+   "skin": "#b9765c",
+   "hair": "#171a1f",
+   "top": "#e0457b",
+   "bottom": "#8f2549",
+   "accent": "#00e0ff",
+   "eye": "#ffe600",
+   "shoe": "#2a1420"
+  },
+  "hair": {
+   "style": "bald",
+   "length": 0
+  },
+  "headgear": "horns",
   "face": {
    "glasses": "none",
    "facial": "none",
    "eyes": "sharp",
-   "blush": 0.45
+   "blush": 0.1
   },
   "extras": [
-   "wings",
-   "sword"
+   "toolbox",
+   "wings"
   ],
   "motion": {
-   "style": "dainty",
-   "speed": 1.2,
-   "cadence": 1.55,
-   "stride": 0.65,
-   "bounce": 0.85,
-   "lean": -4,
-   "armSwing": 0.55,
-   "sway": 0.9,
-   "tiptoe": 1,
-   "float": 0.7,
-   "signature": "spin"
-  },
-  "motionNote": "Pasitos de puntillas casi sin tocar el suelo, pecho hacia fuera y una pirueta de tutú cada vez que se detiene a dar órdenes.",
-  "meta": {}
- },
- {
-  "id": "lluvia-grapa",
-  "name": "Lluvia Grapa",
-  "epithet": "La Sabueso de Papel",
-  "age": "adolescente, 15 años",
-  "world": "oficina / archivo subterráneo",
-  "personality": "obsesiva, escurridiza, valiente",
-  "catchphrase": "No me sigas. Bueno... sígeme, pero por el pasillo impar.",
-  "bio": "Practicante de archivo que vive entre carpetas y lleva una bolsa de papel en la cabeza para que los expedientes no la reconozcan.",
-  "build": {
-   "height": 1.6,
-   "head": 1.2,
-   "shoulders": 0.85,
-   "chest": 0.9,
-   "waist": 0.85,
-   "hips": 1.0,
-   "belly": 0.15,
-   "arms": 0.8,
-   "legs": 0.9,
-   "legStyle": "skirt"
-  },
-  "colors": {
-   "skin": "#f2c9a8",
-   "hair": "#2b2b33",
-   "top": "#e8e2d4",
-   "bottom": "#6b1f2a",
-   "accent": "#c8102e",
-   "eye": "#4a6b3a",
-   "shoe": "#3a3a42"
-  },
-  "hair": {
-   "style": "bob",
-   "length": 0.4
-  },
-  "headgear": "paperBag",
-  "face": {
-   "glasses": "round",
-   "facial": "none",
-   "eyes": "sleepy",
-   "blush": 0.3
-  },
-  "extras": [
-   "umbrella"
-  ],
-  "motion": {
-   "style": "sneaky",
-   "speed": 1.3,
-   "cadence": 1.45,
-   "stride": 0.85,
-   "bounce": 0.15,
-   "lean": 11,
-   "armSwing": 0.45,
-   "sway": 0.3,
-   "tiptoe": 0.9,
+   "style": "heavy",
+   "speed": 0.85,
+   "cadence": 0.9,
+   "stride": 0.9,
+   "bounce": 0.2,
+   "lean": 6,
+   "armSwing": 0.5,
+   "sway": 0.4,
+   "tiptoe": 0,
    "float": 0,
-   "signature": "bow"
+   "signature": "stomp"
   },
-  "motionNote": "Se cuela de puntillas pegada a las estanterías, tronco encorvado y brazos quietos, y se congela en seco si oye un teléfono.",
+  "motionNote": "Pisa plano como una losa y golpea el suelo con el pie libre antes de meter la llave.",
   "meta": {}
  }
 ];

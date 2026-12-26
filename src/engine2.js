@@ -175,7 +175,13 @@ export function loft(rings, seg = 18, opts = {}) {
     for (let j = 0; j < seg; j++) {
       const a = (j / seg) * Math.PI * 2;
       const k = opts.pleats ? 1 + (r.w || 0) * Math.cos(opts.pleats * a) : 1;
-      pos.push(cx + Math.sin(a) * r.rx * k, r.y, cz + Math.cos(a) * r.rz * k);
+      let sx = Math.sin(a), sz = Math.cos(a);
+      if (opts.square) { // superelipse: 2 = círculo, >2 = caja
+        const e = 2 / opts.square;
+        sx = Math.sign(sx) * Math.pow(Math.abs(sx), e);
+        sz = Math.sign(sz) * Math.pow(Math.abs(sz), e);
+      }
+      pos.push(cx + sx * r.rx * k, r.y, cz + sz * r.rz * k);
     }
   }
   for (let i = 0; i < n - 1; i++) {

@@ -7,7 +7,7 @@ Si tu idea se puede resumir en una palabra ("un pirata"), bórrala y busca otra.
 CÓMO SE HACE UNA IDEA INCREÍBLE (obligatorio en cada personaje):
 1. **Oficio que no existe**: el `world` y el `epithet` deben nombrar algo que nadie espera. Son del tipo: afinador de nubes, barrendero de eclipses, notario de sueños, cobrador de tiempo, cazador de ecos, fontanero de volcanes, crítico de siestas, arquitecto de espejos.
 2. **Contraste absurdo**: el tocado y los extras deben CHOCAR con el arquetipo. Un ser de las profundidades con una tetera; una máquina de vapor con sombrero de paja; una titiritera con un megáfono más grande que ella. Nunca el accesorio obvio ("espada para el guerrero").
-3. **Silueta reconocible**: en `silhouette` describe en 4-8 palabras la FORMA en negro puro (ej. "joroba con cono en la cabeza y manivela", "tres bolas apiladas y un asa"). Al menos 4 de los 10 tienen que leerse solo por la silueta, con proporciones extremas (altura < 1.05 o > 2.0, cabeza > 1.5 o < 0.95, o piernas `ghost`/`hover`).
+3. **Silueta reconocible** (obligatorio repartir: al menos 3 de los 10 con `headShape` distinto de "round", al menos 3 con `legStyle` de los raros —cloud, tail, wheel, ghost, robe—, al menos 2 con `asym` >= 0.6 y al menos 2 con `legLen` <= 0.85 o >= 1.4): en `silhouette` describe en 4-8 palabras la FORMA en negro puro (ej. "joroba con cono en la cabeza y manivela", "tres bolas apiladas y un asa"). Al menos 4 de los 10 tienen que leerse solo por la silueta, con proporciones extremas (altura < 1.05 o > 2.0, cabeza > 1.5 o < 0.95, o piernas `ghost`/`hover`).
 4. **Una paleta dominante distinta por personaje**, de 3 colores, con UN acento ácido (amarillo flúor, magenta, lima, cian, naranja). Prohibido repetir color dominante entre personajes.
 5. **Un gesto imposible**: la `motionNote` describe un movimiento que se recuerda (arrastra un pie, camina como si cada paso le costara el doble, avanza a saltitos de rana, se gira entero en cada paso). Tiene que poder lograrse con los parámetros de `motion`.
 
@@ -20,13 +20,16 @@ build:
   chest: 0.8 a 1.45; waist: 0.75 a 1.5; hips: 0.8 a 1.45
   belly: 0 a 1 (barriga)
   arms: 0.7 a 1.45 (grosor de brazos); legs: 0.75 a 1.35 (grosor de piernas)
-  legStyle: uno de "pants" | "skirt" | "dress" | "tutu" | "robe" | "ghost" | "hover"
+  headShape: uno de "round" | "box" (cúbica) | "long" (alargada) | "wide" (ancha) | "pear" (mandíbula ancha) | "egg" (ovoide)
+  legLen: 0.75 a 1.6 (0.75 = paticorto; 1.4-1.6 = zancos larguísimos)
+  asym: 0 a 1 (0 = simétrico; desde 0.5 = un hombro más alto, un brazo más gordo y hombrera de un solo lado)
+  legStyle: uno de "pants" | "skirt" | "dress" | "tutu" | "robe" | "ghost" (cola de niebla) | "hover" | "cloud" (base de nube, exige float >= 0.6) | "tail" (cola de serpiente) | "wheel" (monociclo)
 colors (hex #rrggbb, elige paletas muy distintas entre personajes):
   skin, hair, top, bottom, accent, eye, shoe
 hair.style: uno de "spiky" | "bob" | "long" | "twintails" | "ponytail" | "bun" | "mohawk" | "afro" | "curly" | "bald" | "hood"
 hair.length: 0 a 1
 headgear: uno de "none" | "cap" | "topHat" | "witchHat" | "chefHat" | "crown" | "helmet" | "halo" | "headband" | "headphones" | "horns" | "antenna" | "beanie" | "beret" | "paperBag" | "megaphone" | "lampshade" | "bucket" | "teapot"
-face: { glasses: "none"|"round"|"shades"|"visor", facial: "none"|"mustache"|"goatee"|"full", eyes: "big"|"sharp"|"sleepy"|"happy"|"visor"|"cyclops", blush: 0 a 1 }
+face: { glasses: "none"|"round"|"shades"|"visor", facial: "none"|"mustache"|"goatee"|"full", eyes: "big"|"sharp"|"sleepy"|"happy"|"visor"|"cyclops", mouth: "smile"|"flat"|"grin"|"o"|"wavy", blush: 0 a 1 }
 extras: lista de 0 a 3 de: "cape", "scarf", "wings", "tail", "backpack", "sword", "broom", "umbrella", "balloon", "guitar", "lantern", "medal", "toolbox", "floatOrbs", "kite", "flag", "sign"
 
 motion (esto define cómo se mueve):

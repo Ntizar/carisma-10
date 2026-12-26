@@ -19,6 +19,7 @@ void main() {
 const FACE_F = /* glsl */`
 precision highp float;
 uniform vec3 uSkin, uShade, uInk, uIris, uIrisLo, uBrow, uMouth, uBlush, uLight;
+uniform float uMouthS;
 uniform float uBlink, uStyle, uBlushAmt, uAA;
 varying vec2 vF;
 varying vec3 vN;
@@ -87,10 +88,25 @@ void main() {
       col = mix( col, uInk, closed * 0.9 );
     }
 
-    // boca: sonrisa en arco
+    // boca: 0 sonrisa, 1 recta, 2 sonrisa ancha con dientes, 3 'o', 4 ondulada
     if ( !cyc ) {
-      float dm = abs( length( vec2( fx, ( fy + 0.300 ) * 1.25 ) ) - 0.115 ) - 0.024;
-      col = mix( col, uMouth, fill( dm, uAA * 0.7 ) * smoothstep( -0.295, -0.330, fy ) );
+      float mm = 0.0;
+      if ( uMouthS < 0.5 ) {
+        float dm = abs( length( vec2( fx, ( fy + 0.300 ) * 1.25 ) ) - 0.115 ) - 0.024;
+        mm = fill( dm, uAA * 0.7 ) * smoothstep( -0.295, -0.330, fy );
+      } else if ( uMouthS < 1.5 ) {
+        mm = fill( abs( fy + 0.300 ) - 0.020, uAA * 0.7 ) * smoothstep( 0.20, 0.15, abs( fx ) );
+      } else if ( uMouthS < 2.5 ) {
+        float arco = length( vec2( fx, ( fy + 0.190 ) * 1.05 ) ) - 0.200;
+        mm = fill( max( abs( arco ) - 0.030, fy + 0.250 ), uAA * 0.7 );
+        col = mix( col, vec3( 0.98, 0.96, 0.92 ), fill( max( abs( arco ) - 0.020, fy + 0.238 ), uAA * 0.7 ) * 0.0 );
+      } else if ( uMouthS < 3.5 ) {
+        mm = fill( length( vec2( fx, fy + 0.330 ) * vec2( 1.0, 0.85 ) ) - 0.058, uAA * 0.7 );
+      } else {
+        float dm = abs( fy + 0.300 + 0.028 * sin( fx * 34.0 ) ) - 0.016;
+        mm = fill( dm, uAA * 0.7 ) * smoothstep( 0.19, 0.14, abs( fx ) );
+      }
+      col = mix( col, uMouth, mm );
     }
   }
 
@@ -163,6 +179,7 @@ export function makeFace(o) {
       uBlush: { value: new THREE.Color(o.blush) },
       uBlushAmt: { value: o.blushAmt || 0 },
       uStyle: { value: style },
+      uMouthS: { value: o.mouthStyle || 0 },
       uBlink: { value: 0 },
       uAA: { value: 0.028 },
     },

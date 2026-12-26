@@ -37,7 +37,7 @@ export function applyPose(R, P) {
   if (R.extra.wingL) { R.extra.wingL.rotation.z = (-12 - P.wing) * D; R.extra.wingR.rotation.z = (12 + P.wing) * D; }
 }
 
-function isAir(R, spec) { return spec.motion.float > 0.45 || R.dims.LEGSTYLE === 'ghost' || R.dims.LEGSTYLE === 'hover'; }
+function isAir(R, spec) { return spec.motion.float > 0.45 || R.dims.LEGSTYLE === 'ghost' || R.dims.LEGSTYLE === 'hover' || R.dims.LEGSTYLE === 'cloud'; }
 
 // ---------------------------------------------------------------- idle
 export function poseIdle(R, spec, t, seed = 0) {

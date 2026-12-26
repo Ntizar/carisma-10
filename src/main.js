@@ -1,8 +1,8 @@
 // Escena, cámara, UI y bucle. Los personajes vienen de specs.js (qwen4) y se construyen en build.js.
 import * as THREE from '../vendor/three.module.js';
 import { CHARACTERS } from './specs.js';
-import { buildCharacter } from './build.js?v=4';
-import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js?v=4';
+import { buildCharacter } from './build.js?v=5';
+import { applyPose, zeroPose, blendPose, poseIdle, poseWalk, poseSignature, updateSprings } from './motion.js?v=5';
 
 const Q = new URLSearchParams(location.search);
 

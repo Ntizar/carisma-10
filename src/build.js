@@ -3,8 +3,8 @@
 // procedurales, esqueleto rígido jerárquico, cel-shading con contorno de tinta.
 import * as THREE from '../vendor/three.module.js';
 
-import { toon, ink, setInkWidth, loft, tube, skinPart, makeSkeleton, smooth } from './engine2.js?v=4';
-import { makeFace } from './face2.js?v=4';
+import { toon, ink, setInkWidth, loft, tube, skinPart, makeSkeleton, smooth } from './engine2.js?v=5';
+import { makeFace } from './face2.js?v=5';
 
 const SPH = new THREE.SphereGeometry(1, 22, 16);
 const HEMI = new THREE.SphereGeometry(1, 22, 10, 0, Math.PI * 2, 0, Math.PI * 0.5);
@@ -57,7 +57,8 @@ export function buildCharacter(spec) {
 
   // ---------- medidas (en metros, antes de normalizar a H)
   const chibi = Math.min(1, Math.max(0, (b.head - 1.05) / 0.6));
-  const legLen = H * (0.50 - 0.17 * chibi);
+  const legScale = Math.min(1.6, Math.max(0.72, b.legLen || 1));
+  const legLen = H * (0.50 - 0.17 * chibi) * legScale;
   const thighLen = legLen * 0.47, shinLen = legLen * 0.45, ankleH = legLen * 0.08;
   const torsoLen = H * (0.29 + 0.035 * chibi);
   const headR = 0.073 * H * b.head;
@@ -74,14 +75,16 @@ export function buildCharacter(spec) {
   const SKIN = C.skin, TOP = C.top, BOT = C.bottom, ACC = C.accent, SHOE = C.shoe, HAIR = C.hair;
   const LEGSTYLE = b.legStyle;
   const SKIRT = ['skirt', 'dress', 'tutu', 'robe'].includes(LEGSTYLE);
+  const SINPIERNAS = ['ghost', 'cloud', 'tail', 'wheel'];
 
   // ---------- huesos (grupos)
   const hips = bone(root, [0, hipY, 0], 'hips');
   const torso = bone(hips, [0, 0, 0], 'torso');
   const headG = bone(torso, [0, torsoLen + neckLen * 0.6, 0], 'head');
   const headCore = bone(headG, [0, headR * 0.86, 0], 'headCore');
-  const shL = bone(torso, [-shoulderX, torsoLen * 0.9, 0], 'shL');
-  const shR = bone(torso, [shoulderX, torsoLen * 0.9, 0], 'shR');
+  const ASYM = Math.min(1, Math.max(0, b.asym || 0));
+  const shL = bone(torso, [-shoulderX, torsoLen * 0.9 * (1 - 0.2 * ASYM), 0], 'shL');
+  const shR = bone(torso, [shoulderX, torsoLen * 0.9 * (1 + 0.14 * ASYM), 0], 'shR');
   const elL = bone(shL, [0, -upperLen, 0], 'elL'), elR = bone(shR, [0, -upperLen, 0], 'elR');
   const haL = bone(elL, [0, -foreLen, 0], 'haL'), haR = bone(elR, [0, -foreLen, 0], 'haR');
   const leL = bone(hips, [-hipX, 0, 0], 'leL'), leR = bone(hips, [hipX, 0, 0], 'leR');
@@ -137,7 +140,7 @@ export function buildCharacter(spec) {
   }
 
   // ---------- piernas
-  if (LEGSTYLE !== 'ghost') {
+  if (!SINPIERNAS.includes(LEGSTYLE)) {
     const legCol = SKIRT ? SKIN : BOT;
     const totalLeg = thighLen + shinLen;
     for (const [side, le, kn, an, iLe, iKn, iAn] of [
@@ -174,11 +177,43 @@ export function buildCharacter(spec) {
       skinPart(skinGroup, loft(rings, 16), legCol, wLeg, ctx);
       part(an, ROUNDBOX(footW, ankleH, footL), SHOE, { p: [0, -ankleH * 0.45, footL * 0.16] });
     }
-  } else {
+  } else if (LEGSTYLE === 'ghost') {
     // fantasma: cola de niebla en vez de piernas
     const wisp = part(hips, TAPER(hipHW * 0.95, hipHW * 0.25, hipY * 0.9), TOP, { p: [0, -hipY * 0.45, 0] });
     part(hips, SPH, TOP, { p: [0, -hipY * 0.9, 0], s: [hipHW * 0.3, hipHW * 0.5, hipHW * 0.3] });
     R.extra.wisp = wisp;
+  } else if (LEGSTYLE === 'cloud') {
+    // nube de genio: 5 bolas achatadas bajo la cadera
+    const nb = group(hips, [0, 0, 0], 'nube');
+    // nube continua: base ancha en el suelo y tres pisos que llegan hasta la cadera
+    const pisos = [[0.92, 1.25, [[0, 0.9, 0.72], [-0.86, -0.1, 0.74], [0.86, -0.06, 0.7]]],
+      [0.62, 1.0, [[0, -0.2, 0.62], [0.7, 0.1, 0.6], [-0.68, 0.06, 0.56]]],
+      [0.32, 0.86, [[0, 0.3, 0.5], [-0.6, -0.2, 0.44], [0.58, -0.16, 0.46]]],
+      [0.08, 0.8, [[0, 0, 0.5], [0.4, 0.3, 0.32], [-0.4, 0.26, 0.34]]]];
+    for (const [yy, sc, bolas] of pisos) {
+      for (const [bx, bz, k] of bolas) {
+        part(nb, SPH, TOP, { p: [bx * hipHW, -hipY * yy, bz * hipHW * 0.5], s: [hipHW * sc * k, hipHW * 0.62 * sc * k, hipHW * sc * k] });
+      }
+    }
+    R.extra.nube = nb;
+  } else if (LEGSTYLE === 'tail') {
+    // cola de serpiente que se enrosca por detrás
+    const L = hipY;
+    const pts = [[0, 0, 0], [0, -L * 0.36, -L * 0.04], [0, -L * 0.74, -L * 0.28], [0, -L * 0.95, -L * 0.6], [0, -L * 0.92, -L * 0.98], [0, -L * 0.8, -L * 1.22]];
+    const rr = [0.96, 0.86, 0.7, 0.52, 0.32, 0.1].map((k) => [hipHW * k, hipHW * k * 0.94]);
+    part(hips, tube(pts, rr, 14), BOT);
+    R.extra.tail = true;
+  } else if (LEGSTYLE === 'wheel') {
+    // monociclo: rueda con buje y radios, el cuerpo encima
+    const wr = Math.min(hipY * 0.95, 0.21 * H);
+    const wg = group(hips, [0, -(hipY - wr), 0], 'rueda');
+    part(wg, TOR, '#22222a', { s: [wr, wr, wr * 0.34], r: [0, 0, 90] });
+    part(wg, CYL, '#c9ccd4', { s: [wr * 0.26, wr * 0.34, wr * 0.26], r: [0, 0, 90], out: false });
+    for (let i = 0; i < 6; i++) {
+      part(wg, BOX, '#9aa0aa', { s: [wr * 0.05, wr * 0.9, wr * 0.05], r: [0, 0, 30 + i * 60], out: false });
+    }
+    part(hips, CYL, '#3a3a44', { p: [0, -wr * 0.05, 0], s: [hipHW * 0.34, 0.12 * H, hipHW * 0.34] });
+    R.extra.wheel = wg;
   }
 
   // ---------- faldas / vestidos
@@ -214,13 +249,14 @@ export function buildCharacter(spec) {
     const shY = hipY + torsoLen * 0.9;
     const totalA = upperLen + foreLen;
     const x = side * shoulderX;
+    const aS = side > 0 ? 1 + 0.34 * ASYM : 1 - 0.14 * ASYM; // asimetría: un brazo más gordo
     const rAt = (u) => {
       if (u <= upperLen) {
         const t = u / upperLen;
-        return armR * (1 - t * 0.9) + elbR * t * 0.9 + 0.005 * H * Math.sin(Math.PI * t) * (1 - 0.6 * t);
+        return aS * (armR * (1 - t * 0.9) + elbR * t * 0.9 + 0.005 * H * Math.sin(Math.PI * t) * (1 - 0.6 * t));
       }
       const t = (u - upperLen) / foreLen;
-      return elbR * 1.02 * (1 - t) + wriR * t + 0.005 * H * Math.sin(Math.PI * t) * (1 - 0.9 * t);
+      return aS * (elbR * 1.02 * (1 - t) + wriR * t + 0.005 * H * Math.sin(Math.PI * t) * (1 - 0.9 * t));
     };
     const wArm = (px, py) => {
       const u = shY - py;
@@ -246,22 +282,34 @@ export function buildCharacter(spec) {
     vc.push(cTop.r, cTop.g, cTop.b, cFore.r, cFore.g, cFore.b);
     skinPart(skinGroup, armGeo, TOP, wArm, ctx, { vc });
     // mano
-    part(ha, SPH, SKIN, { p: [0, -handR * 0.55, 0], s: [handR * 0.82, handR * 1.05, handR * 0.66] });
+    part(ha, SPH, SKIN, { p: [0, -handR * 0.55, 0], s: [handR * 0.82 * (side > 0 ? 1 + 0.2 * ASYM : 1), handR * 1.05, handR * 0.66 * (side > 0 ? 1 + 0.2 * ASYM : 1)] });
     part(ha, SPH, SKIN, { p: [side * -0.02 * H, -handR * 0.45, handR * 0.42], s: [handR * 0.3, handR * 0.45, handR * 0.3], out: false });
+  }
+  if (ASYM > 0.3) {
+    // hombrera solo en el lado alto: la asimetría tiene que leerse de lejos
+    part(shR, SPH, ACC, { p: [shoulderX * 0.3, upperLen * 0.1, 0], s: [shoulderX * 0.72, upperLen * 0.34, shoulderX * 0.72] });
+    part(shR, TOR, flatten(ACC, 0.6), { p: [shoulderX * 0.62, upperLen * 0.06, 0], s: [upperLen * 0.1, upperLen * 0.1, upperLen * 0.1], r: [0, 0, 90], out: false });
   }
 
   // ---------- cabeza: loft con mandíbula estrecha y cráneo lleno
+  const HS = b.headShape || 'round';
   const HEAD_TAB = [
     [-0.99, 0.10, 0.13, 0.10], [-0.88, 0.34, 0.39, 0.06], [-0.70, 0.61, 0.65, 0.03],
     [-0.46, 0.81, 0.83, 0.01], [-0.20, 0.93, 0.91, 0.0], [0.02, 0.975, 0.945, -0.02],
     [0.30, 0.99, 0.96, -0.03], [0.58, 0.945, 0.925, -0.03], [0.82, 0.79, 0.79, -0.02],
     [0.96, 0.50, 0.50, -0.01], [1.02, 0.13, 0.13, 0],
   ];
+  const ol = Math.max(0, -1), ar = Math.max(0, 1);
+  const TAB = HS === 'long' ? HEAD_TAB.map(([y, rx, rz, cz]) => [y * 1.3, rx * 0.76, rz * 0.8, cz])
+    : HS === 'wide' ? HEAD_TAB.map(([y, rx, rz, cz]) => [y * 0.88, rx * 1.16, rz * 1.06, cz])
+    : HS === 'pear' ? HEAD_TAB.map(([y, rx, rz, cz]) => [y * 0.94, rx * (1 + 0.62 * Math.max(0, -y)), rz * (1 + 0.5 * Math.max(0, -y)), cz])
+    : HS === 'egg' ? HEAD_TAB.map(([y, rx, rz, cz]) => [y * 1.12, rx * (1 - 0.4 * Math.max(0, y)), rz * (1 - 0.36 * Math.max(0, y)), cz])
+    : HEAD_TAB;
   const headCenterY = hipY + torsoLen + neckLen * 0.6 + headR * 0.86;
-  const hRings = HEAD_TAB.map(([yu, rx, rz, cz]) => ({
+  const hRings = TAB.map(([yu, rx, rz, cz]) => ({
     y: headCenterY + yu * headR, rx: rx * headR, rz: rz * headR, cz: cz * headR,
   }));
-  skinPart(skinGroup, loft(hRings, 24), SKIN, () => [[BI.head, 1]], ctx);
+  skinPart(skinGroup, loft(hRings, HS === 'box' ? 28 : 24, HS === 'box' ? { square: 3.6 } : {}), SKIN, () => [[BI.head, 1]], ctx);
   if (spec.headgear !== 'paperBag' && !(m.style === 'robotic' && false)) {
     part(headCore, SPH, SKIN, { p: [-headR * 0.96, -headR * 0.05, -headR * 0.05], s: [headR * 0.16, headR * 0.22, headR * 0.14], out: false });
     part(headCore, SPH, SKIN, { p: [headR * 0.96, -headR * 0.05, -headR * 0.05], s: [headR * 0.16, headR * 0.22, headR * 0.14], out: false });
@@ -278,9 +326,10 @@ export function buildCharacter(spec) {
   } else {
     const styleCode = ({ big: 0, happy: 1, sleepy: 2, sharp: 3, cyclops: 4 })[eyeStyle] ?? 0;
     const f = makeFace({
-      headR, tab: HEAD_TAB, style: styleCode,
+      headR, tab: TAB, style: styleCode,
       skin: SKIN, shade: SKIN, ink: flatten(HAIR, 0.45), iris: C.eye, irisLo: flatten(C.eye, 0.55),
       brow: flatten(HAIR, 0.72), mouth: '#8c3f42',
+      mouthStyle: ({ smile: 0, flat: 1, grin: 2, o: 3, wavy: 4 })[face.mouth] ?? 0,
       blush: '#ff8b9a', blushAmt: face.blush > 0.05 ? Math.min(0.85, face.blush * 0.85) : 0,
     });
     f.mesh.userData.noShadow = true;
