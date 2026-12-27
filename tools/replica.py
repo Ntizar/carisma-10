@@ -175,19 +175,26 @@ def main():
 
     # enable_thinking: false — el servidor lo acepta y deja el razonamiento a 0 tokens
     # (medido: 96 -> 6 tokens de salida; sin esto gemma4 se gastaba 4.800 razonando y no respondía)
+    # enable_thinking/false deja el razonamiento a 0 tokens en los modelos que lo aceptan
+    # (medido en gemma4: 96 -> 6 tokens). kimi-k3.1-pro lo rechaza con 400, así que si el
+    # primer intento da 400 se repite sin ese campo.
     cuerpo = {"model": a.modelo, "messages": [{"role": "user", "content": prompt}],
               "temperature": a.temperatura, "max_tokens": a.max_tokens, "enable_thinking": False}
-    req = urllib.request.Request(ENDPOINT, data=json.dumps(cuerpo).encode(),
-                                 headers={"Content-Type": "application/json",
-                                          "Authorization": "Bear" + "er " + clave(),
-                                          "User-Agent": "Mozilla/5.0"})
+    cabeceras = {"Content-Type": "application/json", "Authorization": "Bear" + "er " + clave(),
+                 "User-Agent": "Mozilla/5.0"}
     t0 = time.time()
     uso, chars = None, None
     for intento in range(a.reintentos + 1):
+        req = urllib.request.Request(ENDPOINT, data=json.dumps(cuerpo).encode(), headers=cabeceras)
         try:
             r = json.load(urllib.request.urlopen(req, timeout=600))
         except urllib.error.HTTPError as e:
-            print(f"HTTP {e.code}: {e.read()[:300].decode(errors='replace')}", file=sys.stderr)
+            cuerpo_detalle = e.read()[:300].decode(errors="replace")
+            print(f"HTTP {e.code}: {cuerpo_detalle}", file=sys.stderr)
+            if e.code == 400 and "enable_thinking" in cuerpo:
+                print("  -> el modelo no acepta enable_thinking; repito sin ese campo", file=sys.stderr)
+                cuerpo.pop("enable_thinking")
+                continue
             time.sleep(4 * (intento + 1)); continue
         except Exception as e:  # noqa: BLE001
             print(f"error de red: {e}", file=sys.stderr)
